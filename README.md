@@ -18,8 +18,11 @@ moments. The tree is 297 lines in 4 modules: 4 definitions (`condC`, `charSum`, 
 15 public theorems and lemmas, and six private helper lemmas. There is no `sorry`, `admit` or
 `native_decide` under `PaperCS/`, and all fifteen axiom-checked declarations depend only on
 `[propext, Classical.choice, Quot.sound]`. **No numbered theorem of the paper is formalised in full**:
-`STATEMENT_SHEET.md` records 1 full, 9 narrower and 16 none of the 26 numbered statements, and §8.5 of the
-paper states what the verification does not support. The cohomology, the L-functions and the monodromy
+`STATEMENT_SHEET.md` records 1 full, 9 narrower and 16 none of the 26 numbered statements, and §8.4 of the
+paper states what the verification does not support. (The paper's §8.2 counts "15 declarations (3
+definitions and 12 theorems)"; the tree has 19 top-level declarations — 4 definitions and 15
+theorems/lemmas, the 15 that `gate.sh` axiom-checks — plus six private lemmas. The count is the only
+difference; no statement changes.) The cohomology, the L-functions and the monodromy
 groups have no Lean counterpart.
 
 ## Layout
@@ -74,6 +77,6 @@ unused hypotheses, 0 linter warnings, and the bridge inventory.
 
 No numbered theorem of the paper is formalised in full and no classification beyond the five-pair list is
 claimed; the analytic core — Weil bounds, the crystalline argument, the L-functions, the monodromy groups
-and the X(5) counting — is not formalised, and §8.5 says so. The submitted censuses are at the fields
+and the X(5) counting — is not formalised, and §8.4 says so. The submitted censuses are at the fields
 listed, not general statements. The paper is licensed CC BY 4.0; the Lean code is Apache 2.0, as stated in
 the paper's title footnote.
