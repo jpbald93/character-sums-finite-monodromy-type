@@ -87,7 +87,7 @@ rm -rf "$HOME/${TAG}_control"
 pass=0; k=0
 report() {
   k=$((k+1))
-  if [ "$1" -eq 0 ]; then pass=$((pass+1)); printf 'ok      rejected — REJECTED %d/6 %s: %s\n' "$k" "$3" "$WHY"
+  if [ "$1" -eq 0 ]; then pass=$((pass+1)); printf 'ok      %-10s rejected — REJECTED %d/6 %s: %s\n' "$2" "$k" "$3" "$WHY"
   else printf 'NOT OK  SURVIVED %d %s: %s (scratch kept: %s)\n' "$k" "$3" "$WHY" "$WORK"; KEEP=1; fi
 }
 KEEP=0
@@ -163,4 +163,4 @@ echo "REJECTED $pass/6"
 [ "$KEEP" -eq 0 ] || { echo "scratch kept under $HOME: ${TAG}_*"; exit 1; }
 rm -rf "$HOME/${TAG}_"*
 [ "$pass" -eq 6 ] || exit 1
-echo "TAMPER PASS (6/6 rejected, real tree unchanged)"
+echo "ALL TAMPERING TESTS REJECTED (6/6, real tree unchanged)"
