@@ -1,0 +1,33 @@
+[Thm B] m=6 q=7: squarefree=294 (q^2(q-1)=294) OK
+   value counts: {0.0: 84, 1.0: 196, 4.0: 14}
+   expected    : {0: 84, 1: 196, 4: 14}
+   match: True
+   second moment 252.000000 vs q(q-1)^2=252 OK
+   |S|^2/q vs #roots(psi_3): mismatches = 0
+[Thm B] m=6 q=13: squarefree=2028 (q^2(q-1)=2028) OK
+   value counts: {0.0: 546, 1.0: 1352, 4.0: 130}
+   expected    : {0: 546, 1: 1352, 4: 130}
+   match: True
+   second moment 1872.000000 vs q(q-1)^2=1872 OK
+   |S|^2/q vs #roots(psi_3): mismatches = 0
+[Thm B] m=6 q=19: squarefree=6498 (q^2(q-1)=6498) OK
+   value counts: {0.0: 1710, 1.0: 4332, 4.0: 456}
+   expected    : {0: 1710, 1: 4332, 4: 456}
+   match: True
+   second moment 6156.000000 vs q(q-1)^2=6156 OK
+   |S|^2/q vs #roots(psi_3): mismatches = 0
+[Thm C] m=4 q=5: squarefree=100 (q^2(q-1)=100) OK
+   value counts: {0.0: 40, 1.0: 40, 2.0: 20}
+   expected    : {0: 40, 1: 40, 2: 20}
+   match: True
+   second moment 80.000000 vs q(q-1)^2=80 OK
+[Thm C] m=4 q=13: squarefree=2028 (q^2(q-1)=2028) OK
+   value counts: {0.0: 780, 1.0: 728, 2.0: 468, 4.0: 52}
+   expected    : {0: 780, 1: 728, 2: 468, 4: 52}
+   match: True
+   second moment 1872.000000 vs q(q-1)^2=1872 OK
+[Thm G] m=10 q=11: squarefree=1210 (q^2(q-1)=1210) OK
+   value counts: {0.0: 330, 0.381966: 220, 1.0: 440, 2.618034: 220}
+   expected    : {0: 330, 0.381966: 220, 1: 440, 2.618034: 220}
+   match: True
+   second moment 1100.000000 vs q(q-1)^2=1100 OK

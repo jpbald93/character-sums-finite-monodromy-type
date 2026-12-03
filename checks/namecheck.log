@@ -1,0 +1,15 @@
+$ python3 checks/namecheck.py --paper PAPER.md --lean ~/paperCS/PaperCS
+project  charSum                          /home/jackagent/paperCS/PaperCS/Defs.lean:18
+project  condC                            /home/jackagent/paperCS/PaperCS/Defs.lean:13
+project  condC_iff                        /home/jackagent/paperCS/PaperCS/List.lean:96
+project  enorm_le_four                    /home/jackagent/paperCS/PaperCS/Norms.lean:13
+project  enorm_le_nine                    /home/jackagent/paperCS/PaperCS/Norms.lean:27
+Mathlib  exists_jacobiSum_eq_neg_one_add  /home/jackagent/paperN/.lake/packages/mathlib/Mathlib/NumberTheory/JacobiSum/Basic.lean:289
+Mathlib  gaussSum_pow_eq_prod_jacobiSum   /home/jackagent/paperN/.lake/packages/mathlib/Mathlib/NumberTheory/JacobiSum/Basic.lean:342
+project  gauss_cubed                      /home/jackagent/paperCS/PaperCS/Jacobi.lean:22
+project  goodPairs                        /home/jackagent/paperCS/PaperCS/Defs.lean:23
+Mathlib  jacobiSum_mul_jacobiSum_inv      /home/jackagent/paperN/.lake/packages/mathlib/Mathlib/NumberTheory/JacobiSum/Basic.lean:203
+project  jacobi_congruence                /home/jackagent/paperCS/PaperCS/Jacobi.lean:36
+project  jacobi_mul_inv                   /home/jackagent/paperCS/PaperCS/Jacobi.lean:15
+
+12 cited Lean names checked, 0 missing

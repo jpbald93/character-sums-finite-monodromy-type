@@ -1,0 +1,42 @@
+LEANCHECK paperCS Thu Dec  3 09:28:38 PM UTC 2026
+'PaperCS.second_moment_decic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperCS.counts_at_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS (15 declarations, standard axioms only)
+tree sha256 before: e952d64d3265202a92d7bcc93470d40580ed34c63ddbb133e3fdf979608081f1
+control: unmodified copy passes gate.sh
+ok      condC      rejected — REJECTED 1/6 condC weakened (< -> <=): build failed in PaperCS/List.lean: error: PaperCS/List.lean:38:48: Application type mismatch: The argument
+ok      pairs      rejected — REJECTED 2/6 goodPairs loses (10, 3): build failed in PaperCS/List.lean: error: PaperCS/List.lean:130:6: unsolved goals
+ok      sorry      rejected — REJECTED 3/6 enorm_le_nine proof -> sorry: builds; gate exit 1: FAIL: nonstandard axioms: 'PaperCS.enorm_le_nine' depends on axioms: [propext, sorryAx]
+ok      axiom      rejected — REJECTED 4/6 spurious axiom used by counts_sextic: gate exit 1: FAIL: nonstandard axioms: 'PaperCS.counts_sextic' depends on axioms: [propext, Classical.choice, PaperCS.cheat, Quot.sound]
+ok      hypothesis rejected — REJECTED 5/6 enorm_le_four loses its hypothesis: build failed in PaperCS/Norms.lean: error: PaperCS/Norms.lean:17:28: linarith failed to find a contradiction
+ok      statement  rejected — REJECTED 6/6 second_moment_sextic RHS changed: build failed in PaperCS/Norms.lean: error: PaperCS/Norms.lean:47:80: unsolved goals
+
+tree sha256 after:  e952d64d3265202a92d7bcc93470d40580ed34c63ddbb133e3fdf979608081f1 (unchanged)
+REJECTED 6/6
+ALL TAMPERING TESTS REJECTED (6/6, real tree unchanged)
+2026-12-03 21:31:19 step 1 + 2a done; summary written
+2026-12-03 21:31:19 step2b jobs: 0
+2026-12-03 21:31:19 layer 8b: 0 witness links, 0 rejected claims
+2026-12-03 21:31:19 ALL DONE
+
+see inventory.md for the definition table
+GAPCHECK DONE
+linter (library): 0 warnings in 3 files
+linter (scratch): 0 warnings in 3 files
+| check | result |
+|---|---|
+| gate (layer 1) | PASS (15 declarations, standard axioms only) |
+| tamper (layer 2) | 6/6 planted defects rejected, ALL TAMPERING TESTS REJECTED |
+| baseline build | 3 of 3 files ok |
+| conclusion mutations (layer 4) | **97/99 rejected** (97 by error, 0 by timeout/heartbeat); 2 SURVIVED, 0 unattributed |
+| contradiction probe (layer 5) | 0 contradictory, 12 probed ok — no-hyp 12 |
+| satisfiability (layer 8) | 0/0 certified [0 with hypotheses, 0 hypothesis-free binders, 0 closed], 0 unresolved, 0 stmt-invalid |
+| satisfiability by linked hand-written witness (layer 8b, separate) | 0 theorems linked (0 not certified by layer 8); 0 rejected claims; layer 8 + 8b: 0/0 credited, 0 unresolved |
+| hypothesis ablation (layer 6) | 22 needed, **0 unused**, 0 skipped, 0 timeout; bad controls 0 |
+| linter, library (layer 7) | 0 warnings in 3 files |
+| linter, scratch (layer 7) | 0 warnings in 3 files |
+| bridge inventory (layer 9) | 1 notions, 0 has-bridge, 1 NO-BRIDGE (see inventory.md) |
+
+mutation survivors (classify by hand): `condC_six_three` [lit3->4@9] own proof compiled; downstream errors at lines [141]; `condC_six_four` [lit4->5@9] own proof compiled; downstream errors at lines [142]
+== REPORT /home/jackagent/leancheck/reports/paperCS_20261203_212838.md
+LEANCHECK DONE Thu Dec  3 09:33:35 PM UTC 2026

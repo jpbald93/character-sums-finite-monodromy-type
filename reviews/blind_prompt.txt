@@ -1,0 +1,50 @@
+You are an independent formaliser. You will be given a piece of mathematical prose. Your job is to
+write Lean 4 statements that say exactly what the prose says — no more, no less. You have NOT seen any
+Lean code for this paper, and you must not look any up: work only from the prose below.
+
+Write a file with:
+
+1. A definition
+
+```lean
+def blind_condC (m d : ℕ) : Prop := ...
+```
+
+for: "Condition (C): ‖k/m‖ < 1/d for every k ∈ (Z/mZ)^×, where ‖t‖ is the distance to the nearest
+integer." Here m ≥ 3, d ≥ 2, k runs over the residue classes coprime to m, represented by integers
+0 < k < m.
+
+2. A theorem
+
+```lean
+theorem blind_condC_iff (hm : 3 ≤ m) (hd : 3 ≤ d) :
+    blind_condC m d ↔ (m, d) ∈ ({(4,3), (6,3), (6,4), (6,5), (10,3)} : Finset (ℕ × ℕ)) := by
+  sorry
+```
+
+3. A definition and theorem for: "For integers a, b, the Eisenstein norm is N(a + bω) = a² − ab + b²
+(ω² + ω + 1 = 0). If N(a + bω) ≤ 4 then N(a + bω) ∈ {0, 1, 3, 4}."
+
+```lean
+def blind_enorm (a b : ℤ) : ℤ := ...
+theorem blind_enorm_le_four {a b : ℤ} (h : blind_enorm a b ≤ 4) :
+    blind_enorm a b = 0 ∨ blind_enorm a b = 1 ∨ blind_enorm a b = 3 ∨ blind_enorm a b = 4 := by
+  sorry
+```
+
+Rules:
+- Mathlib is available; `import Mathlib`.
+- No `axiom`, no `native_decide`; `sorry` is expected (this is a statement-writing task, not a proof task).
+- If a piece of the prose is ambiguous, add a comment `-- AMBIGUOUS: <the alternative reading>`.
+- Add a comment above each item quoting the prose sentence it formalises.
+- Output the complete Lean file and nothing else.
+
+PROSE
+=====
+Condition (C): ‖k/m‖ < 1/d for every k ∈ (Z/mZ)^×, where ‖t‖ is the distance to the nearest integer.
+
+Lemma (the list). Let d ≥ 3 and m ≥ 3. Condition (C) holds if and only if
+(m,d) ∈ {(4,3), (6,3), (6,4), (6,5), (10,3)}.
+
+The Eisenstein norm of z = a + bω is N(z) = a² − ab + b², where ω² + ω + 1 = 0. If N(z) ≤ 4 then
+N(z) ∈ {0, 1, 3, 4}.

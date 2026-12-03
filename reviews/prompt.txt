@@ -1,0 +1,1355 @@
+You are reviewing a mathematics manuscript for correctness, not for style. The manuscript is
+"Character sums of finite monodromy type: sextic characters of cubic, quartic and quintic polynomials"
+(working notes, v3, 23 pp). It is written in number theory / arithmetic geometry.
+
+Your job: find MATHEMATICAL errors, gaps, unjustified steps, false statements, and overclaims.
+Read every proof line by line. For each theorem, check that the hypotheses are used, that each
+step follows, and that the conclusion is exactly what is claimed.
+
+Report as a table with one row per finding:
+
+| # | Location (section/lemma/theorem) | Severity (BLOCKER / MAJOR / MINOR / NIT) | What is wrong or unjustified | Why (the precise gap or counterexample) | Suggested fix |
+
+Rules:
+- BLOCKER = a proof step that does not follow and would invalidate a headline theorem.
+- MAJOR = a statement that is false or overclaimed, or a proof with a real gap that is probably fixable.
+- MINOR = imprecision, missing hypothesis that is easily supplied, wrong constant, citation mismatch.
+- NIT = typo-level.
+- Do not invent errors. If a step is correct but terse, say so is fine; only report real problems.
+- Check the arithmetic in every displayed formula, especially Lemma 3.5, Proposition 3.4, Lemmas 5.1-5.4,
+  Theorem 4.6, Lemma 9.5, Lemma 10.3, Proposition 11.2, Proposition 11.5 and the counts in Theorems B, C, G.
+- Check the claimed list in Lemma 4.1 (the five (m,d) pairs) by hand for small m.
+- Check the value sets: Theorem C's {0,q,2q,4q}, Theorem D's {0,phi^-2,1,phi^2,4}, Corollary 9.8's sets,
+  and whether the stated counts are consistent with the second-moment identity sum_f |S(f)|^2 = q^3(q-1).
+- Check that the p > d hypotheses are really used only where stated, and that the p = 3 / p = 5
+  exceptions are as claimed.
+- At the end give: (a) a verdict "no mathematical error found" or a list of blockers; (b) the three
+  most important things to fix before this can be a paper; (c) any statement you believe is already
+  in the literature (with a precise reference if you know one).
+
+Manuscript follows.
+====================================================================
+             CHARACTER SUMS OF FINITE MONODROMY TYPE:
+          SEXTIC CHARACTERS OF CUBIC, QUARTIC AND QUINTIC
+                           POLYNOMIALS
+              (WORKING NOTES FOR “PAPER C”, VERSION 3)
+
+                          DRAFT PREPARED FOR JOSH (CYBEATS INNOVATION)
+
+
+        Abstract. Let χ be a multiplicative character of order m         Pof Fq and let f ∈ Fq [x] be monic
+        and squarefree of degree d with m ∤ d. The sum S(f ) =              x χ(f (x)) is minus the sum of the
+        d − 1 Frobenius eigenvalues αi of a Dirichlet L-function. We show that every αi is the Jacobi
+        sum J(χ, χ) times a root of unity whenever ∥k/m∥ < 1/d for all k ∈ (Z/m)× , for every q ≡ 1
+        (mod m). For p ≡ 1 (mod m) the proof is elementary; in general it uses crystalline cohomology
+        (the condition makes the relevant eigenspaces of H 1 (y m = f (x)) Hodge-pure). For d ≥ 3 the
+        condition singles out exactly (m, d) ∈ {(4, 3), (6, 3), (6, 4), (6, 5), (10, 3)} (Coxeter’s list of finite
+        truncated braid groups). For these cases and p > d we determine the geometric monodromy
+        group of the family f 7→ S(f ): it is the Shephard–Todd group G8 , G4 (or G5 ), G25 , G32 , G16 .
+        Combining this with the congruence χ ≡ φ (mod 1 − ζm ) we identify |S(f )|2 /q with arithmetic
+        invariants of the curve y 2 = f (x). It is the number of rational 3-isogenies of Ef for cubics. For
+        quartics it is #{R ∈ Ef (Fq ) : 3R = [∞− − ∞+ ]}, where Ef = Jac(y 2 = f ). For quintics it is
+        |χ4 (Frob | Jf [3])|2 , with χ4 a 4-dimensional Weil character of Sp4 (F3 ). For characters of order
+        10 we show that |S(f )|2 /q = |ιχ (w) + ιχ (w)−1 |2 , where w ∈ µ5 is the Weil pairing of a point of
+        Ef [5] with its Frobenius image and ιχ is read off from χ2 . This decides which unipotent class of
+        SL2 (F5 ) gives ϕ2g and which gives ϕ−2
+                                              g . Point counts on twisted modular curves X(5) then give the
+        exact frequencies of all five values. For sextic characters of cubics we give an explicit evaluation
+        of S(f ). All statements are confirmed by exhaustive computation; the group-theoretic inputs are
+        verified by exact finite computations.
+
+
+
+
+                                                     Contents
+  1. Introduction                                                                                                     2
+  2. Literature                                                                                                       4
+  3. Preliminaries                                                                                                    5
+  3.1. The L-function                                                                                                 5
+  3.2. The determinant                                                                                                5
+  3.3. Jacobi sums and reduction                                                                                      6
+  4. Theorem A: Frobenius eigenvalues are Jacobi sums times roots of unity                                            7
+  4.1. All q ≡ 1 (mod m): a crystalline argument                                                                      8
+  5. Sextic characters of cubics: proof of Theorem B                                                                  9
+  6. Quartic characters of cubics: proof of Theorem C                                                                11
+  7. Characters of order 10: proof of Theorem D                                                                      11
+  8. Congruences for m = 6 and the cases d = 4, 5                                                                    12
+  9. Monodromy                                                                                                       12
+  10. Torsion theorems: proof of Theorem F                                                                           15
+
+   Date: December 3, 2026.
+   Prepared with substantial assistance from Claude (Anthropic). These are research notes, not a submission
+draft. Every proof should be checked line by line by the human author(s); Section 14 lists what is proved, what is
+conditional and what is conjectural.
+                                                            1
+2                            DRAFT PREPARED FOR JOSH (CYBEATS INNOVATION)
+
+    11. Order 10: which unipotent class gives ϕ±2
+                                                g , and exact counts                                 17
+    11.1. The Weil-pairing invariant of a unipotent element                                          17
+    11.2. The rule                                                                                   17
+    11.3. Exact counts via twisted modular curves                                                    18
+    12. Remaining questions                                                                          19
+    13. Numerical evidence                                                                           20
+    14. Status, things to check, next steps                                                          21
+    Appendix A. Scripts                                                                              22
+    References                                                                                       22
+
+
+
+                                           1. Introduction
+    Throughout, q = pe is a power of an odd prime, m ≥ 3, q ≡ 1 (mod m), and χ   ×
+                                                                             P: Fq → µm
+has order exactly m, with χ(0) = 0. Let φ be the quadratic character, Pg(χ) = x χ(x)eq (x)
+the Gauss sum (with eq (x) = exp(2πiTrFq /Fp (x)/p)) and J = J(χ, χ) = x χ(x)χ(1 − x). For
+f ∈ Fq [x] monic, squarefree, of degree d ≥ 2 with m ∤ d put
+                                                                                d−1
+                      X                                      X            Tn Y
+            S(f ) =          χ(f (x)),   L(f, χ, T ) = exp         Sn (f )    =  (1 − αi T ),
+                                                                           n
+                      x∈Fq                                   n≥1                i=1
+                 P                                             √                 √
+where Sn (f ) = x∈Fqn χ(NFqn /Fq f (x)). By Weil, |αi | = q, so |S(f )| ≤ (d − 1) q. We write
+                                                P
+D = disc(f ), γi = αi /J and β(f ) = S(f )/J = − i γi .
+  The motivating observation (Papers A and B) was that for quartic χ and irreducible cubic f
+                   √
+one has |S(f )| = q exactly. These notes explain this phenomenon and extend it to all cases
+where it can occur.
+Theorem A (roots of unity). Assume
+(C)                               ∥k/m∥ < 1/d   for every k ∈ (Z/mZ)× ,
+where ∥t∥ is the distance to the nearest integer. Then, for every q ≡ 1 (mod m), αi /J(χ, χ) is
+a root of unity for every squarefree f of degree d and every i. For d ≥ 3, (C) holds exactly for
+(m, d) ∈ {(4, 3), (6, 3), (6, 4), (6, 5), (10, 3)}.
+   In particular S(f ) ∈ J · Z[ζm ], and for m ∈ {3, 4, 6} the number |S(f )|2 /q is a norm from Z[ζm ],
+hence an integer. For d ≥ 3 the list coincides with Coxeter’s list of finite quotients Bd /⟨⟨σ1k ⟩⟩ of
+the braid group, 1/d + 1/k > 1/2, with k the order of −ζm .
+   When p ≡ 1 (mod m) the proof is elementary: Stickelberger-type congruences for the de-
+terminant of Frobenius. For general q we use crystalline cohomology of the curve y m = f (x).
+Condition (C) says that every eigenspace of H 1 for a faithful character of µm is of pure Hodge
+type (1, 0) or (0, 1). Mazur’s theorem then bounds the p-adic valuations of the αi from below,
+Poincaré duality bounds them from above, and the two bounds agree. They are the same as for
+J, which is the case d = 2 (Section 4.1).
+   For sextic characters of cubics we obtain a complete     evaluation. Let ψ = χ2 (a cubic character),
+       2
+                                                   P
+Ef : y = f (x), and af = q + 1 − #Ef (Fq ) = − x φ(f (x)).
+Theorem B (m = 6, d = 3). Let q ≡ 1 (mod 6). For every monic squarefree cubic f :
+   (i) if 3 | af , then S(f ) = 0;
+  (ii) if 3 ∤ af , let ε ∈ {±1} with ε ≡ φ(−1)af (mod 3). If 2D is a cube in Fq , then S(f ) =
+       −2ε ψ(2) J. Otherwise S(f ) = ε w J, where w is the cube root of unity different from ψ(2)
+       and ψ(D).
+                            CHARACTER SUMS OF FINITE MONODROMY TYPE                                          3
+
+Consequently |S(f )|2 /q is the number of roots in Fq of the 3-division polynomial of Ef , i.e. the
+number of Fq -rational subgroups of order 3 of Ef . Over all q 2 (q − 1) squarefree monic cubics, the
+                                2         2
+values 0, 1, 4 occur exactly q(q 4−1) , 2q (q−1)
+                                            3    , q(q−1)(q−3)
+                                                       12      times.
+Theorem C (m = 4, d = 3). Let q ≡ 1 (mod 4). Then |S(f )|2 = q if and only if f is irreducible.
+If f has exactly one root in Fq , then |S(f )|2 ∈ {0, 2q}, and |S(f )|2 = 2q iff 4 | #Ef (Fq ). If f
+splits with roots r1 , r2 , r3 , then |S(f )|2 ∈ {0, 4q}, and |S(f )|2 = 4q iff (ri −rj )(ri −rk ) is a nonzero
+                                                                  3             2 q(q−1)(q−5)
+square for every i. The four values occur q(q−1)(3q+1)  8      , q 3−q , q(q−1)
+                                                                            4    ,    24      times.
+                                                                                                   √
+Theorem D (m = 10, d = 3). Let q ≡ 1 (mod 10), χ of order 10, and ϕg = (1 + 5)/2. Then
+|S(f )|2 /q ∈ {0, ϕ−2        2                                                 2
+                   g , 1, ϕg , 4}; moreover S(f ) = 0 iff 5 | af , |S(f )| = q iff af ≡ ±1 (mod 5), and
+|S(f )|2 /q ∈ {ϕ−2     2
+                g , ϕg , 4} iff af ≡ ±2 (mod 5).
+Theorem E (monodromy). Let (m, d) be one of the five cases and p > d. The geometric mon-
+odromy group of the lisse sheaf Fχ on the space of monic squarefree polynomials of degree d (whose
+Frobenius traces are −S(f )) is a finite complex reflection group generated by reflections of order
+k. It is G25 for (6, 4), G32 for (6, 5), G8 for (4, 3), G16 for (10, 3), and G4 or G5 for (6, 3). For
+every f , αi /J = λ · (eigenvalues of some g ∈ G) with λ a root of unity in Zℓ [ζm ]. In particular
+|S(f )|2 /q ∈ {0, 1, 3, 9} for d = 4 and ∈ {0, 1, 3, 4, 7, 16} for d = 5, with limiting frequencies given
+by the Haar measure.
+Theorem F (torsion). Let m = 6, q ≡ 1 (mod 6), and Cf : y 2 = f (x).
+     (i) d = 3: |S(f )|2 /q is the number of Fq -rational subgroups of order 3 of Ef = Cf .
+    (ii) d = 4: |S(f )|2 /q = #{R ∈ Ef (Fq ) : 3R = [∞− − ∞+ ]}, where Ef = Jac(Cf ) and ∞± are
+         the two points at infinity.
+   (iii) d = 5 and p ̸= 5: |S(f )|2 /q = |χ4 (Frob | Jf [3])|2 , where Jf = Jac(Cf ), Frobenius is viewed
+         in Sp(Jf [3]) ∼
+                       = Sp4 (F3 ), and χ4 is a character of degree 4 of Sp4 (F3 ).
+For m = 10, d = 3, q ≡ 1 (mod 10) and p ̸= 3: |S(f )|2 /q = |tr ρ(Frob | Ef [5])|2 for the lift
+ρ : SL2 (F5 ) ∼
+              = 2I ⊂ GL2 (C) determined by χ. In particular |S(f )|2 = 4q iff Frobenius acts as ±1
+on Ef [5]. Theorem G makes ρ explicit.
+   For characters of order 10 the trace of ρ on the two classes of elements of order 5 in SL2 (F5 ) is
+ϕ−1
+ g resp. −ϕg (up to sign), and the outer automorphism of SL2 (F5 ) swaps them. So Theorem F
+alone does not say which class gives |S|2 /q = ϕ−2g . The answer is a Weil-pairing rule, normalised
+by χ. Put ζ = e 2πi/5 and define ιχ : µ5 (Fq ) → µ5 (C) by
+                                χ2 (y) = ιχ y (q−1)/5      (y ∈ F×
+                                                      
+                                                                 q ),
+
+and let ζχ = ι−1
+              χ (ζ) ∈ Fq . Let e5 be the Weil pairing on Ef [5].
+Theorem G (order 10: the two unipotent classes, and exact counts). Let q ≡ 1 (mod 10), χ of or-
+der 10, and f a monic squarefree cubic with af ≡ 2ε (mod 5), ε = ±1. Let w = e5 (Q, ε Frob(Q)) ∈
+µ5 (Fq ), where Q ∈ Ef [5] is any point with ε Frob(Q) ̸= Q (w = 1 if there is none). If p ̸= 3, then
+                                                    
+                   |S(f )|2                         4
+                                                           if Frob = ε on Ef [5],
+                                             −1 2       −2
+                            = ιχ (w) + ιχ (w)     = ϕg      if w ∈ {ζχ , ζχ−1 },
+                      q
+                                                            if w ∈ {ζχ2 , ζχ−2 }.
+                                                     2
+                                                    
+                                                      ϕg
+                                                                                  
+Equivalently: in a basis P, Q of Ef [5] with e5 (P, Q) = ζχ and ε Frob = 10 1b , b ̸= 0, the value
+is ϕ−2                                          2                                   2
+    g if b is a nonzero square mod 5 and ϕg otherwise. Moreover, among the q (q − 1) monic
+squarefree cubics the values occur
+            q(q 2 − 1)                      q(q − 1)2            q(q 2 − 1)            q(q − 1)(q − 11)
+     N0 =              ,   Nϕ−2 = Nϕ2g =              ,   N1 =              ,   N4 =
+                 4           g                  5                     3                       60
+4                        DRAFT PREPARED FOR JOSH (CYBEATS INNOVATION)
+
+times if p ̸= 3. For p = 3 the formulas for N0 and N1 still hold, and Nϕ−2
+                                                                        g
+                                                                           + Nϕ2g + N4 =
+q(q − 1)(5q − 7)/12.
+    Part (i) is Corollary 5.5. Part (ii) was Conjecture 10.2 in version 1 of these notes, and part
+(iii) strengthens Conjecture 10.3 there. Theorem G was Conjecture 11.2 of version 2, and the
+extension of Theorem A to all q was Conjecture 11.1 there.
+    What is new in version 3. (1) Theorem A for every q ≡ 1 (mod m), by a crystalline argument
+(Section 4.1); hence Theorems B–D hold for every such q, and Theorems E, F whenever p > d.
+(2) Theorem G (Section 11). The only fields left out are p ≤ d in Theorems E–G, i.e. p = 3 for
+(4, 3) and (10, 3), and p = 5 for (6, 5).
+    The proofs of Theorems E and F (Sections 9 and 10) use standard étale cohomology: Weil II,
+nearby cycles, purity and the tame fundamental group. They also need three finite-group facts
+about G4 , G16 , G25 , G32 , which we verify by exact computation with explicit integral models (the
+Burau matrices). The underlying principle is a congruence: modulo 1 − ζm the sextic character χ
+becomes the quadratic character φ, so the χ-part of the cohomology of y 6 = f (x), reduced modulo
+1 − ω, is the cohomology of y 2 = f (x) with F3 -coefficients. Theorem G needs one more input, a
+comparison at the discriminant: the local monodromy there is a reflection whose eigenvalue is a
+value of χ6 (from the determinant formula), and modulo 1 − ζ5 it becomes the Picard–Lefschetz
+transvection of the nodal degeneration of Ef , whose Weil-pairing invariant is the tame character
+of the Tate curve. The counts then come from point counts on twisted forms of the modular curve
+X(5).
+
+                                           2. Literature
+   Monodromy. The sums S(f ) are traces of Frobenius on the χ-isotypic part of H 1 of the cyclic
+cover y m = f (x). As f varies over squarefree polynomials of degree d, this part forms a local
+system on the configuration space of d points, and its complex monodromy is the reduced Burau
+representation of the braid group Bd at t = ζm       ±1 (equivalently, monodromy of the Lauricella
+
+FD hypergeometric functions with all exponents 1/m) [22, 27]. The finite cases of Lauricella
+monodromy go back to Schwarz, Sasaki [29] and Cohen–Wolfart [13]; Beukers–Heckman treat
+n Fn−1 [11]. For the Burau representation, finiteness at t = −ζ with ζ of order k is governed by
+Coxeter’s theorem that Bn /⟨⟨σ1k ⟩⟩ is finite iff 1/n + 1/k > 1/2 [14]; Funar–Kohno [23] show that
+the image of B3 is finite exactly when −t has order 1, 2, 3, 4, 6 or 10; McMullen [27] determines the
+signature of the invariant Hermitian form in general, and Venkataramana [32] proves arithmeticity
+of the image when n ≥ 2d. The finite images in our five cases are the Shephard–Todd groups
+G4 , G8 , G16 , G25 , G32 [31].
+   Finite monodromy and integrality over finite fields. Katz showed that a lisse sheaf pure of
+weight 0 has finite arithmetic monodromy iff all its Frobenius traces are algebraic integers [25,
+8.14.4]; this is the engine of the Katz–Tiep programme on finite monodromy of exponential sums
+(e.g. [26]). Theorem A is the finite-field shadow of the finiteness of monodromy, but we prove
+it directly, for each polynomial: by Stickelberger-type congruences when p ≡ 1 (mod m), and
+in general by Mazur’s theorem on Frobenius and the Hodge filtration [8] applied to the curve
+y m = f (x). The role of Hodge-purity of eigenspaces is familiar from the theory of Jacobi-sum
+Hecke characters and Fermat curves; ourP     condition (C) is exactly what makes it hold for every f .
+   Explicit evaluations. Character sums        χ(f (x)) for special f (binomials, trinomials) are clas-
+sical [10]. For split cubics and characters of order dividing q + 1 on Fq2 , Davis and Occhipinti [15]
+study when the Weil bound is attained and record observations for quartic characters over Fp2
+that fit Theorems A and C. We did not find Theorems B–G, or the general statement of Theo-
+rem A, in the literature. The identification of the monodromy groups in Theorem E is expected
+from the complex picture, but transferring it to characteristic p is usually done via a specialization
+                               CHARACTER SUMS OF FINITE MONODROMY TYPE                                  5
+
+theorem; our argument avoids that. The area is large, though, and a specialist should confirm nov-
+elty. Natural places to check are the work on finite-field hypergeometric functions (Greene, Katz,
+Beukers–Cohen–Mellit, Fuselier–Long–Ramakrishna–Swisher–Tu) and on Jacobians of cyclic cov-
+ers (e.g. Prym and 1-motive constructions for y 6 = f → y 2 = f ).
+                                                             √
+    Relation to Papers A and B. Paper B proves |S(f )| = q for quartic χ and irreducible cubic
+f , for all q ≡ 1 (mod 4), via Legendre-type identities. Theorem C recovers this, for every q ≡ 1
+(mod 4), from Theorem A and a congruence modulo 1 + i.
+
+                                                   3. Preliminaries
+3.1. The L-function. For monic h ∈ Fq [x] put Ψ(h) = χ(Res(h, f )), where Res(h, f ) =
+Q
+   h(θ)=0 f (θ). This is completely multiplicative, vanishes iff gcd(h, f ) ̸= 1, and for a monic
+irreducible h of degree k with root θ it equals χ(NFqk /Fq f (θ)). Comparing Euler products,
+                               X                 X                       X
+(1)              L(f, χ, T ) =     Ψ(h)T deg h =     An T n ,      An =       Ψ(h).
+                                     h monic                n≥0                       deg h=n
+
+Let B = Fq [x]/(f ) ∼
+                      Qr
+                    = j=1 Fqdj , where r is the number of irreducible factors of f , and write h̄ for
+the image of h in B. Since Res(h, f ) = (−1)d deg h NB (h̄),
+                                 Ψ(h) = χ (−1)d deg h χ(NB h̄).
+                                                        
+(2)
+For n ≥ d the residues h̄ of monic h of degree n run over B, each q n−d times, so An = 0 because
+χ ◦ NB is a nontrivial character of B × . Hence L is a polynomial of degree ≤ d − 1 with coefficients
+in Z[ζm ].
+Proposition 3.1 (Weil). If m ∤ d, then L(f, χ, T ) has degree exactly d − 1 and all its reciprocal
+                     √
+roots satisfy |αi | = q, in every complex embedding of Q(ζm , α1 , . . . , αd−1 ).
+  This is Weil’s theorem for the curve y m = f (x); see [33, 30] and [28, Ch. 4 and 5] for the
+Dirichlet L-function formulation. The degree statement also follows from Proposition 3.4. Every
+embedding is covered because the conjugates of L(f, χ, T ) are the L(f, χk , T ), k ∈ (Z/m)× , and
+χk again has order m.
+
+3.2. The determinant.
+Lemma 3.2 (Euler). For 0 ≤ i ≤ d − 1, TrB/Fq xi /f ′ (x) is 0 for i < d − 1 and 1 for i = d − 1.
+                                                               
+
+Hence the coefficient of xd−1 of the reduced representative of b ∈ B equals ℓ(b) := TrB/Fq (b/f ′ (x)).
+
+Proof. Over Fq , TrB (xi /f ′ (x)) = f (ρ)=0 ρi /f ′ (ρ), which is the residue sum of xi /f (x), i.e. the
+                                    P
+
+coefficient of x−1 in its Laurent expansion at infinity. That coefficient is 0 for i < d − 1 and 1 for
+i = d − 1.                                                                                             □
+Lemma 3.3 (Stickelberger–Pellet). φ(D) = (−1)d−r .
+Proof. Frobenius
+        √        permutes the d roots with
+                                       √   r cycles, so as a permutation it has sign (−1)d−r , and
+it maps D = i<j (ρi − ρj ) to (−1)d−r D.
+              Q
+                                                                                                 □
+Proposition 3.4 (determinant formula). If m ∤ d, then
+                                          d−1
+                                          Y                                         g(χ)d
+                           det(f ) :=           αi = (−1)d−1 φ(D) χ Res(f, f ′ )            ,
+                                                                                     g(χd )
+                                          i=1
+
+where Res(f, f ′ ) =                 f ′ (ρ) = (−1)d(d−1)/2 D.
+                       Q
+                           f (ρ)=0
+6                         DRAFT PREPARED FOR JOSH (CYBEATS INNOVATION)
+
+Proof. We                        d−1                              d(d−1) ) = 1) and Lemma 3.2,
+        Phave det(f ) = (−1) Ad−1 . By (2) (the sign is χ((−1)
+                                                           ×
+                                                               P
+Ad−1 =      b∈B, ℓ(b)=1 ΨB (b) with ΨB = χ ◦ NB . For c ∈ Fq ,   ℓ(b)=c ΨB (b) = ΨB (c)Ad−1 =
+ d
+χ (c)Ad−1 , and b∈B ΨB (b) = 0, so ℓ(b)=0 ΨB (b) = −Ad−1 c̸=0 χd (c) = 0. Hence
+                 P                    P                    P
+
+                                        X
+                                GB :=         ΨB (b) eq (ℓ(b)) = Ad−1 g(χd ).
+                                        b∈B
+
+On the other hand, substituting b = f ′ (x)u (a unit, since f is squarefree) gives
+                                                X
+                             GB = ΨB (f ′ (x))      ΨB (u) eq (TrB u).
+                                                     u∈B
+
+The last sum factors over B ∼
+                              Q
+                            = j Fqdj , and by Hasse–Davenport each factor is gqdj (χ ◦ N) =
+−(−g(χ))dj . The product is (−1)d+r g(χ)d , and ΨB (f ′ (x)) = χ( ρ f ′ (ρ)). Finally (−1)d+r =
+                                                                 Q
+
+φ(D) by Lemma 3.3.                                                                            □
+
+   All of Proposition 3.4 was checked numerically for every case and field in Section 13, including
+prime powers (script thm1 check.py).
+
+3.3. Jacobi sums and reduction. For χd ̸= 1 put Jd (χ) = x1 +···+xd =1 χ(x1 ) · · · χ(xd ); then
+                                                               P
+
+g(χ)d = Jd (χ) g(χd ) [24, Ch. 8, Thm. 3], and J2 = J. By Hasse–Davenport, if χ = χ0 ◦ NFq /Fp for
+a character χ0 of F×p (which is automatic when m | p − 1), then
+
+                                                  e            g(χ)d
+(3)                      J(χ, χ) = − − J(χ0 , χ0 ) ,                   = ±Jd (χ0 )e .
+                                                                g(χd )
+   Now let p ≡ 1 (mod m) and let χ0 have order m on F×                     ×
+                                                     p . For each r ∈ (Z/m) there is a unique
+prime pr of Z[ζm ] above p with
+
+                             χ0 (y) ≡ y r(p−1)/m (mod pr )   (y ∈ F×p ),
+                                       Q
+the residue field being Fp ; pZ[ζm ] = r pr , and complex conjugation maps pr to p−r . We always
+represent r by an integer 0 < r < m.
+
+Lemma 3.5 (reduction). Let d ≥ 2 with m ∤ d, and 0 < r < m with gcd(r, m) = 1. Then
+Jd (χ0 ) ∈  / pr if r/m ≥ (d − 1)/d, and Jd (χ0 ) ∈ pr otherwise. In particular J(χ0 , χ0 ) ∈        / pr iff
+r > m/2, and then J ∈ pm−r with vpm−r (J) = 1.
+                                                                                  P                  Q a
+Proof. Put a = r(p − 1)/m, so 0 < a < p − 1. Modulo pr , Jd (χ0 ) ≡                   x1 +···+xd =1   i xi =
+                       a (1 − s)a with s =                            a by the multinomial theorem and
+P               Q                          P
+   x1 ,...,xd−1      x
+                  i<d i                         x
+                                            i<d i . Expand    (1 − s)
+use x∈Fp x = −1 if k > 0 and (p − 1) | k, and 0 otherwise. A monomial i<d xa+j
+                 k
+      P                                                                                   Q           i
+                                                                                                   i     with
+P
+    ji ≤ a survives only if a + ji ≡ 0 (mod p − 1) for every i. Since a < a + ji ≤ 2a < 2(p − 1),
+this forces ji = p − 1 − a for all i, which is possible iff (d − 1)(p − 1 − a) ≤ a, i.e. r/m ≥ (d − 1)/d.
+In that case the sum is
+                                               a!
+              (−1)d−1 (−1)J0                           d−1 ,        J0 = (d − 1)(p − 1 − a),
+                                (a − J0 )! (p − 1 − a)!
+which is nonzero mod p because all factorials are of integers < p. Otherwise the sum is 0. For the
+last sentence: |J|2 = p in every embedding, so NQ(ζm )/Q (J) = pφ(m)/2 . Moreover J ∈ pr exactly
+for the φ(m)/2 classes r < m/2. Hence J has valuation exactly 1 at each of them.                □
+                          CHARACTER SUMS OF FINITE MONODROMY TYPE                                      7
+
+    4. Theorem A: Frobenius eigenvalues are Jacobi sums times roots of unity
+Lemma 4.1 (the list). Let d ≥ 3. Condition (C) holds if and only if
+                           (m, d) ∈ {(4, 3), (6, 3), (6, 4), (6, 5), (10, 3)}.
+For d = 2 it holds for every m ≥ 3.
+Proof. If m is odd, k = (m − 1)/2 is a unit with ∥k/m∥ = (m − 1)/(2m) ≥ 1/3, so (C) fails for
+d ≥ 3. If m = 4n with n ≥ 2, then k = 2n − 1 is a unit and ∥k/m∥ ≥ 1/3. If m = 2n with
+n ≥ 7 odd, then k = n − 2 is an odd unit with ∥k/m∥ = (n − 2)/(2n) ≥ 1/3 when n ≥ 6. The
+remaining even m are 4, 6, 10. For these the largest value of ∥k/m∥ is 1/4, 1/6 and 3/10, giving
+d = 3; d ∈ {3, 4, 5}; and d = 3. For d = 2 we have ∥k/m∥ < 1/2 because gcd(k, m) = 1 and
+m ≥ 3.                                                                                         □
+Theorem 4.2 (Theorem A). Let q ≡ 1 (mod m) and m ∤ d, assume (C), and let f ∈ Fq [x] be
+monic squarefree of degree d. Then every γi = αi /J(χ, χ) is a root of unity.
+Proof. Let K be the Galois closure over Q of Q(ζm , α1 , . . . , αd−1 ) and let c denote complex con-
+jugation (an automorphism of K). The αi are algebraic integers: they are roots of the reversed
+polynomial X d−1 + A1 X d−2 + · · · + Ad−1 , which is monic with coefficients in Z[ζm ]. By Proposi-
+tion 3.1, c(αi ) = q/αi , and also c(J) = q/J.
+    Step 1: all conjugates of γi have absolute value 1. Let τ ∈ Gal(K/Q) act on ζm by ζm 7→ ζm       k.
+                                                           k
+Applying τ to the coefficients of L(f, χ, T ) gives L(f, χ , T ). Hence τ (αi ) is a reciprocal root of
+                                         √
+L(f, χk , T ), which has absolute value q by Proposition 3.1. Also τ (J) = J(χk , χk ) has absolute
+        √
+value q. By Kronecker’s theorem it therefore suffices to show that γi is an algebraic integer.
+Since J J¯ = q, J is a unit away from p, so only primes above p need to be considered.
+    Step 2 when p ≡ 1 (mod m). Write χ = χ0 ◦ NFq /Fp . By Proposition 3.4 and (3), det(f ) =
+η Jd (χ0 )e and J = ±J(χ0 , χ0 )e with η a root of unity. Let r satisfy r > m/2. Then (m − r)/m =
+∥r/m∥ < 1/d by (C), i.e. r/m > (d − 1)/d, so Lemma 3.5 shows that both J and det(f ) are
+pr -units. Now let P be a prime of K above p, lying over pr .
+    If r > m/2: vP (det f ) = 0, and since the αi are integral, vP (αi ) = 0 for all i. Also vP (J) = 0.
+Hence vP (γi ) = 0.
+    If r < m/2: then c(P) lies over p−r = pm−r , with m − r > m/2. Hence
+                     vP (αi ) = vP (q) − vP (c(αi )) = vP (q) − vc(P) (αi ) = vP (q),
+and in the same way vP (J) = vP (q). So again vP (γi ) = 0.
+   Thus γi is integral (indeed a unit) at every prime, and Step 1 finishes the proof.
+   Step 2 in general. Theorem 4.6 below shows that vP (αi ) = vP (J) for every prime P of K above
+p, for every q ≡ 1 (mod m). Step 1 finishes the proof.                                         □
+Corollary 4.3. Under the hypotheses of Theorem 4.2:
+                                        Q
+    (i) β(f ) = S(f )/J ∈ Z[ζm ], and i (X − γi ) ∈ Z[ζm ][X];
+   (ii) for m ∈ {3, 4, 6}, |S(f )|2 /q = NQ(ζm )/Q (β) is an integer ≤ (d − 1)2 . It is a sum of two
+        squares if m = 4, and of the form a2 + ab + b2 if m = 6;
+  (iii) for m = 10, |S(f )|2 /q lies in Z[ϕg ].
+Proof. The ek (γ) = ek (α)/J k lie in Q(ζm ) and are algebraic integers by the theorem. The rest is
+immediate.                                                                                       □
+Remark 4.4 (why it works). Condition (C) says that for every embedding the χ-eigenspace of
+H 1 (y m = f (x)) has Hodge type purely (1, 0) or purely (0, 1). Equivalently, the Deligne–Mostow
+exponents µi (here all ⟨k/m⟩ at the d roots and ⟨−dk/m⟩ at ∞) sum to 1 for one of χk , χ−k .
+The period map is then constant. Over Q the corresponding abelian subvariety of the Jacobian is
+8                         DRAFT PREPARED FOR JOSH (CYBEATS INNOVATION)
+
+isogenous to a power of a fixed CM abelian variety, and everything varies through a finite group.
+Our proof turns this into a finite-field statement via Stickelberger-type valuations (for p ≡ 1
+(mod m)) or via Mazur’s theorem on Frobenius and the Hodge filtration (in general, Section 4.1).
+Theorem 4.2, applied over all Fqn , is also the starting point of the monodromy computation in
+Section 9. There it gives finiteness of the geometric monodromy group (Lemma 9.1) and excludes
+elements of order p (Lemma 9.3); compare Katz’s criterion [25, 8.14.4].
+4.1. All q ≡ 1 (mod m): a crystalline argument. Let q = pe ≡ 1 (mod m) (so p ∤ m),
+W = W (Fq ), K0 = W [1/p], and let σ be the automorphism of W lifting x 7→ xp . Teichmüller
+lifting identifies µm (Fq ) with µm (W ), and σ(ζ) = ζ p for ζ ∈ µm (W ). Let ω : F× q → µm (W ) be
+the Teichmüller lift of y 7→ y (q−1)/m                                        ×
+                                        , and for j ∈ Z/m let θj : µm (W ) → W , ζ 7→ ζ j .
+    Let X be the smooth projective curve over Fq with affine model y m = f (x), with µm acting
+by [ζ](x, y) = (x, ζy). Lift f to a monic f˜ ∈ W [x]. Its discriminant is a unit, and since p ∤ m the
+smooth projective model X̃ of y m = f˜(x) is smooth and proper over W , with a lifted µm -action
+(the branch locus, the roots of f˜ and ∞, is étale over W and the ramification is tame). Put
+                         1
+                    H = Hcris (X/W ) ∼  1
+                                     = HdR (X̃/W ),         Fil1 = H 0 (X̃, Ω1 ) ⊂ H.
+                        1
+H is free
+     L of rank 2g, Fil is a direct summand, and µm acts on both by pull-back. Since m ∈ W × ,
+H = j Hj with Hj = {x : [ζ] x = ζ j x}, and Fil1j = Fil1 ∩ Hj is a direct summand of Hj . Let Φ
+                               ∗
+
+be the crystalline Frobenius (σ-semilinear). We use four standard facts.
+    (F1) Mazur: Φ(Fil1 ) ⊆ pH [8, 1]. (For curves this is elementary: a local lift φ̃ of Frobenius
+         satisfies φ̃∗ t = tp + pδ(t), so φ̃∗ (dt) ∈ p Ω1 .)
+    (F2) Equivariance: Φ ◦ [ζ]∗ = [ζ]∗ ◦ Φ, hence Φ(Hj ) ⊆ Hpj : for x ∈ Hj , [ζ]∗ Φx = Φ(ζ j x) =
+         σ(ζ j )Φx = ζ pj Φx.
+    (F3) Duality: cup product H×H → Hcris       2 ∼ W is perfect, µ -invariant, and satisfies ⟨Φx, Φy⟩ =
+                                                    =              m
+         p σ⟨x, y⟩. So Hj and H−j are in perfect duality and      ⟨Φ e x, Φe y⟩ = q⟨x, y⟩.
+                                                        ∗
+    (F4) Lefschetz: for ζ ∈ µm and n ≥ 1, tr [ζ] Φ | H = 1 + q n − #Fix(F n ◦ [ζ]), where F
+                                                             en
+                                                                
+
+         is the q-Frobenius of X (whose crystalline realisation is Φe ). This is the Lefschetz fixed-
+         point formula for the graph of F n ◦ [ζ], which meets the diagonal transversally; crystalline
+         cohomology is a Weil cohomology [5], compare [6].
+Lemma 4.5. Let j ∈ (Z/m)× . Then Hj has rank d − 1, and det(1 − Φe T | Hj ) = L(f, χj , T ),
+where χj = θj ◦ ω (a character of order m of F×
+                                              q with values in W ).
+                                  n     n
+Proof. Let F n ◦ [ζ](x, y) = (xq , ζy q ). Its fixed points with y ̸= 0 are the (x, y) with x ∈ Fqn ,
+                    n                  n             n
+y m = f (x) and y q −1 = ζ −1 . As y q −1 = f (x)(q −1)/m = (Nf (x))(q−1)/m , there are m · #{x ∈
+Fqn : ω(Nf (x)) = ζ −1 } of them. The fixed points with y = 0 and those at infinity contribute
+a function of ζ that is constant on cosets of µm/ gcd(m,d) ̸= 1 (as are the terms 1 + q n ), so its
+θj -component vanishes. Projecting (F4) to Hj with the idempotent m      1 P    −j   ∗
+                                                                             ζ ζ [ζ] gives
+                         X                                      X
+       tr(Φen | Hj ) = −    ζ −j #{x : ω(Nf (x)) = ζ −1 } = −        χj (Nf (x)) = −Sn (f ; χj ).
+                           ζ                                     x∈Fqn
+
+So det(1 − Φe T | Hj ) = exp                      n                           e
+                                 P                  
+                                   n Sn (f ; χj )T /n = L(f, χj , T ). Since Φ is injective, the degree
+of the left side is the rank of Hj , and the right side has degree d − 1 with nonzero roots.         □
+
+   For j ∈ (Z/m)× with 0 < j < m, Fil1j has rank ⌈(m − j)d/m⌉ − 1: a basis is xb dx/y m−j ,
+0 ≤ b ≤ ⌈(m − j)d/m⌉ − 2, because [ζ]∗ (dx/y a ) = ζ −a dx/y a (the standard computation on the
+generic fibre in characteristic 0; see e.g. [2]). Under (C), either j/m > 1 − 1/d, and then Fil1j = 0,
+or j/m < 1/d, and then Fil1j = Hj . Put τ (j) = 1 in the second case and τ (j) = 0 in the first. Since
+                           CHARACTER SUMS OF FINITE MONODROMY TYPE                                      9
+
+1/d ≤ 1/2, τ (j) = 1 iff j/m < 1/2; in particular τ does not depend on d, and τ (−j) = 1 − τ (j).
+Let
+                               A(j) = #{0 ≤ i < e : τ (pi j) = 1}.
+Theorem 4.6. Assume (C), m ∤ d, q ≡ 1 (mod m). Let ι : Q → K 0 be an embedding and
+j ∈ (Z/m)× the class with ι ◦ χ = χj . Normalise v(p) = 1. Then v(ι(αi )) = A(j) for every i, and
+v(ι(J(χ, χ))) = A(j).
+Proof. The coefficients of L(f, χ, T ) are polynomials in the values of χ, so ι maps them to those of
+L(f, χj , T ). By Lemma 4.5, the ι(αi ) are therefore the eigenvalues of Φe on Hj . Write Φe |Hj as the
+composite of the maps Φ : Hpi j → Hpi+1 j , 0 ≤ i < e (F2). If τ (pi j) = 1 then Hpi j = Fil1pi j , so by
+(F1) this map lands in pH∩Hpi+1 j = pHpi+1 j . Hence Φe |Hj = pA(j) Ψ for a W -linear endomorphism
+Ψ of Hj , and every eigenvalue has v ≥ A(j). The same argument for −j gives v ≥ A(−j) = e−A(j)
+for the eigenvalues on H−j . By (F3) these are the q/ι(αi ). So v(ι(αi )) ≤ A(j), and equality holds.
+   For J P take d = 2 and f2 = x(x − 1), for which (C) holds and τ is the same function. Since
+S(f2 ) =       χ(x)χ(x − 1) = χ(−1)J, the single eigenvalue is −χ(−1)J, and the first part gives
+v(ι(J)) = A(j).                                                                                         □
+Remark 4.7. (1) For p ≡ 1 (mod m), A(j) ∈ {0, e}, and Theorem 4.6 is the valuation statement
+proved by hand in Step 2 above; Lemma 3.5 is the corresponding Stickelberger congruence. For
+p ≡ −1 (mod m), A(j) = e/2 for every j, so L(f, χ, T ) is supersingular. In the five cases these
+are the only possibilities except for m = 10, p ≡ ±3 (mod 10); there the orbit of j is all of
+(Z/10)× , half of it has τ = 1, and again A(j) = e/2. So for p ̸≡ 1 (mod m) the χ-part is always
+supersingular. Version 2 had an elementary argument for q = p2 in that case, which did not reach
+(6, 5).
+   (2) No condition p > d is needed. For example Theorem 4.2 holds for (4, 3) over F9 and F81 ,
+and for (10, 3) over F81 (Table 2).
+   (3) Without (C) the argument still gives a lower and an upper bound for the slopes, from the
+classes pi j along the Frobenius orbit for which Hpi j is Hodge-pure. When some Hpi j in the orbit is
+of mixed type, the slopes vary with f and αi /J is in general not a root of unity; see the sharpness
+tests in Section 13.
+   (4) The only inputs that are not elementary are (F1)–(F4). Of these, (F4) is the one to check
+most carefully: we need the trace of [ζ]∗ Φen , not only of Φen , to be computed by the fixed-
+point formula. Equivalently, the crystalline and ℓ-adic realisations of the twisted forms of X by
+µm -cocycles have the same zeta function.
+
+                   5. Sextic characters of cubics: proof of Theorem B
+  Throughout this sectionPm = 6, d = 3, q ≡ 1 (mod 6), ω = ζ3 , ψ = χ2 (cubic), φ = χ3 ,
+J ′ = J(ψ̄, ψ̄), and a
+                 f =−     x φ(f (x)).
+
+Lemma 5.1. det(f )/J 2 = ψ(2) ψ(D).
+Proof. By Proposition 3.4 with d = 3 and Res(f, f ′ ) = −D: det(f ) = φ(D)χ(−D)g(χ)3 /g(φ).
+With J = g(χ)2 /g(ψ) this gives det(f )/J 2 = φ(D)χ(−D) g(ψ)2 /(g(χ)g(φ)). The Hasse–
+Davenport product formula for m = 2 reads g(χ)g(χφ) = χ̄(4)g(χ2 )g(φ) [10, §11.3]. Here χφ = ψ̄
+and g(ψ)g(ψ̄) = q, so g(ψ)2 /(g(χ)g(φ)) = χ(4)q/g(φ)2 = χ(4)φ(−1). Since φχ = χ4 = ψ̄,
+φ(−1) = χ(−1) and χ(4) = ψ(2), we get φ(D)χ(−D)χ(4)φ(−1) = ψ̄(−D)ψ(2) = ψ(2)ψ̄(D). □
+Lemma 5.2 (value set). β(f ) ∈ {0} ∪ µ6 ∪ 2µ6 , and γ1 , γ2 ∈ µ12 .
+Proof. By Corollary 4.3, β ∈ Z[ω] and N (β) ≤ 4, so N (β) ∈ {0, 1, 3, 4}. Suppose N (β) = 3
+and put u = γ2 /γ1 . Then |1 + u|2 = 3, so u = e±iπ/3 , and (γ1 e±iπ/6 )2 = γ12 u = γ1 γ2 ∈ µ3 by
+10                        DRAFT PREPARED FOR JOSH (CYBEATS INNOVATION)
+
+Lemma 5.1. Hence γ1 e±iπ/6 ∈ µ6 , and
+                                               √            √
+                           β = −γ1 (1 + u) = − 3 γ1 e±iπ/6 ∈ 3 µ6 .
+                           √                 √
+This is impossible, because 3 ∈/ Q(ω) = Q( −3). The second claim: if N (β) = 4 then γ1 =
+γ2 = −β/2 ∈ µ6 . If N (β) = 1 then u = ω ±1 and γ1 = −β/(1 + u) ∈ µ6 . If β = 0 then
+γ12 = −γ1 γ2 ∈ −µ3 .                                                                   □
+LemmaP5.3 (congruence mod 1 − ω). For every d covered by Theorem 4.2 with m = 6: β(f ) ≡
+−φ(−1) x φ(f (x)) (mod 1 − ω). For d = 3 this reads β(f ) ≡ φ(−1)af .
+Proof.
+P      Every element of µ3 is ≡ 1 modulo 1 − ω, so χ(y) = φ(y) ψ̄(y) ≡ φ(y). Hence S(f ) ≡
+  x φ(f (x)) and J ≡ J(φ, φ) = −φ(−1).                                                   □
+LemmaP 5.4 (congruence mod 2). For every d covered by Theorem 4.2 with m = 6: β(f ) ≡
+ψ(2) x ψ̄(f (x)) (mod 2). For d = 3, β(f ) ≡ ψ(2) + ψ̄(D) (mod 2).
+                                                                                     P
+Proof. Modulo 2 we have −1 ≡ 1, so χ(y) = φ(y)ψ̄(y) ≡ ψ̄(y). Hence S ≡ T := x ψ̄(f (x)) and
+J ≡ J ′ . The involution x 7→ 1 − x of Fq has the single fixed point 1/2, so J ′ ≡ ψ̄(1/4) = ψ̄(2)
+(mod 2); in particular J ′ is a unit mod 2 and  β ≡ T /J ′ ≡ ψ(2)T .
+  For d = 3 we compute T . Let L(T ′ ) = h Ψ′ (h)T ′ deg h be as in (1) for ψ̄; as before it is a
+                                              P
+polynomial 1 + A1 T ′ + A2 T ′2 , with A1 = T . Because ψ̄(c3 ) = 1, Ψ′ is invariant under scaling by
+                                  1 P
+constants. So 1 + A1 + A2 = q−1 0̸=b∈B ψ̄(NB b) = 0. For A2 , the computation in the proof of
+Proposition 3.4 now gives ℓ(b)=c Ψ′B = A2 for all c ̸= 0 and ℓ(b)=0 Ψ′B = −(q − 1)A2 , hence
+                             P                                     P
+
+GB = −qA2 . As before GB = ψ̄(−D)(−1)3+r g(ψ̄)3 = ψ̄(D)(−1)3+r qJ ′ , using g(ψ̄)3 = qJ ′ . With
+Lemma 3.3,
+                  A2 = −φ(D)ψ̄(D)J ′ ,        T = −1 − A2 = −1 + φ(D)ψ̄(D)J ′ .
+Therefore β ≡ ψ(2)T ≡ ψ(2) + ψ̄(D) (mod 2), since ψ(2)J ′ ≡ 1 and signs are invisible mod 2. □
+Proof of Theorem B. By Lemma 5.2, β ∈ {0} ∪ µ6 ∪ 2µ6 . None of the nonzero values is divisible
+by 1 − ω, and β is divisible by 2 iff β ∈ {0} ∪ 2µ6 . In Z[ω]/2 ∼= F4 the sum of two cube roots of
+unity is 0 if they are equal, and the third cube root of unity otherwise.
+  By Lemma 5.3, β = 0 iff 3 | af . By Lemma 5.4, β ∈ {0} ∪ 2µ6 iff ψ(2) = ψ̄(D), i.e. iff
+ψ(2D) = 1, i.e. iff 2D is a cube. In particular 3 | af implies that 2D is a cube.
+  Now let 3 ∤ af . If 2D is a cube, then β ∈ 2µ6 , so |γ1 + γ2 | = 2, γ1 = γ2 =: γ, and γ 2 =
+ψ(2)ψ̄(D) = ψ(2)2 (Lemma 5.1), so γ = ±ψ(2) and β = −2γ. Modulo 1 − ω, β ≡ γ ≡ ±1, and
+Lemma 5.3 fixes the sign: β = −2εψ(2). If 2D is not a cube, then β = ε′ w with ε′ = ±1, w ∈ µ3 .
+Lemma 5.4 gives w and Lemma 5.3 gives ε′ = ε.                                                   □
+Corollary 5.5 (3-isogenies). |S(f )|2 /q is the number of roots in Fq of the 3-division polynomial
+ψ3 of Ef , i.e. the number of Fq -rational subgroups of order 3 of Ef .
+Proof. Translate x so that Ef : y 2 = x3 + Ax + B; then D = −4A3 − 27B 2 , ∆E = 16D and
+ψ3 = 3x4 + 6Ax2 + 12Bx − A2 . Its four roots are the x-coordinates of the four subgroups of order
+3 (lines of E[3] ∼ = F23 ). Let g be Frobenius on E[3]; then det g = q ≡ 1 and tr g ≡ af (mod 3).
+If tr g = 0 then g 2 = −1, which has no eigenvector over F3 , so there are 0 rational roots. If
+t = tr g ̸= 0 then X 2 − tX + 1 = (X + t)2 over F3 , so g = −t(1 + N ) with N nilpotent. If N = 0,
+all four lines are fixed; otherwise exactly one is. Finally, g fixes all three partitions of the four lines
+into pairs iff its image in PGL2 (F3 ) ∼ = S4 lies in the Klein group. Since g ∈ SL2 (F3 ), this means
+g ∈ Q8 = {±1} ∪ {g : tr g = 0}. The partitions correspond to the roots θ = x1 x2 + x3 x4 of the
+resolvent cubic of ψ3 /3, which is θ3 − 2Aθ2 + 34 A2 θ − 83 A3 − 16B 2 . The substitution θ = z + 2A/3
+                      16
+turns it into z 3 = 27   (4A3 + 27B 2 ) = − 16
+                                            27 D, which has three distinct roots. So the partitions are
+all rational iff −16D/27 is a cube iff 2D is a cube. Comparing with Theorem B: 0 roots iff 3 | af ;
+4 roots iff 3 ∤ af and 2D is a cube; 1 root otherwise.                                                   □
+                            CHARACTER SUMS OF FINITE MONODROMY TYPE                                       11
+
+Corollary 5.6 (exact counts). Among the q 2 (q − 1) monic squarefree cubics, |S(f )|2 /q takes the
+values 0, 1, 4 exactly q(q 2 − 1)/4, 2q 2 (q − 1)/3, q(q − 1)(q − 3)/12 times.
+Proof.  (a) Discriminants      are equidistributed among cube classes.      Translating x shows
+                                   3 − 27B 2 ).                   3 = u} = 1 + ψ(u) + ψ̄(u) for
+P                    P
+   f ψ(D(f   )) =  q   A,B ψ(−4A                 Write #{A   :  A
+u ̸= 0. The inner sum over A becomes three sums over u. The first vanishes. In the second
+and third, for B ̸= 0 substitute u = −27B 2 w/4. The second      Pthen becomes ψ(B)ψ̄(4)J(ψ, ψ),
+which sums to 0 over B ̸= 0, and its B = 0 term is ψ(4) ψ̄(u) = 0. The third becomes
+ψ(4)J( ψ̄, ψ) = −ψ(4) for P each B ̸= 0, which is cancelled    by its B = 0 term ψ(4)(q − 1). So
+                                                           3     2
+P
+   f ψ(D) = 0, likewise      f ψ̄(D) = 0. Hence exactly (q − q )/3 squarefree f have 2D a cube,
+                               2
+and by Theorem B N1 = 2q (q − 1)/3.
+   (b) Second moment. For x ̸= y, (f (x), f (y)) is equidistributed over F2q as f runs over monic
+cubics, so all f |S(f )|2 = q 3 (q − 1). The non-squarefree f = (x − r)2 (x − s), r ̸= s, contribute
+             P
+                                                                   √
+q(q − 1) · q, because each sum is a Jacobi sum of absolute value q. The cubes (x − r)3 contribute
+0. Hence N1 + 4N4 = q(q − 1)2 , which gives N4 , and then N0 .                                    □
+Remark 5.7. Section 10 explains Corollary 5.5 conceptually: reduced modulo 1 − ω, the χ-part
+of the cohomology of y 6 = f (x) is Ef [3], and the monodromy group G4 ∼  = SL2 (F3 ) acts on it
+through this reduction. The limiting frequencies 1/4, 2/3, 1/12 are the Haar frequencies of |tr|2
+on G4 .
+
+                  6. Quartic characters of cubics: proof of Theorem C
+  Now m = 4, d = 3 and q ≡ 1 (mod 4). Then β ∈ Z[i] and N (β) ∈ {0, 1, 2, 4}. Let r1 ∈ {0, 1, 3}
+be the number of roots of f in Fq .
+Proof of Theorem C. Modulo 1 + i. All fourth roots of unity are ≡ 1, so S ≡ q − r1 and J ≡
+q − 2 ≡ 1, hence β ≡ 1 + r1 (mod 1 + i). Thus N (β) is odd iff r1 = 0, and then N (β) = 1. This
+proves the first claim, i.e. Paper B’s key lemma, for every q ≡ 1 (mod 4).
+   One root. As in Lemma 5.1 one finds det(f )/J 2 = φ(D)χ(D) = χ̄(D), using g(χ)g(χ̄) = χ(−1)q
+and g(φ)2 = q. If N (β) = 4, then γ1 = γ2 ∈ 12 Z[i] ∩ µ∞ = µ4 , so χ̄(D) = γ12 = ±1 and φ(D) = 1.
+But r = 2, so φ(D) = −1 by Lemma 3.3. Hence N (β) ∈ {0, 2}. Modulo 2, χ(y) ≡ 1 if φ(y) = 1
+and ≡ i if φ(y) = −1. So S ≡ n+ + in− with n± = #{x : φ(f (x)) = ±1}. Here n+ + n− = q − 1
+is even, so S ≡ n+ (1 + i). Also J ≡ χ(1/4) = φ(2) ≡ 1 by the involution x 7→ 1 − x. Hence
+N (β) = 2 iff n+ is odd. Since #Ef (Fq ) = 2 + 2n+ , this happens iff 4 | #Ef (Fq ).
+   Three roots. Put x = r1 + (r2 − r1 )t and λ = (r3 −Pr1 )/(r2 − r1 ). By Paper B, Lemma 4.2
+(valid for all q ≡ 1 (mod 4)), S(f ) = χ((r2 − r1 )3 ) J u2 =λ φ(1 − u). So N (β) ∈ {0, 4}, and
+N (β) = 4 iff λ is a square and φ(1 − u) = φ(1 + u), i.e. iff λ and 1 − λ are squares. Since
+(r1 − r2 )(r1 − r3 ) = (r2 − r1 )2 λ, (r2 − r1 )(r2 − r3 ) = (r2 − r1 )2 (1 − λ), and −1 is a square, this is
+the stated condition.
+   Counts. N1 is the number of monic irreducible cubics, (q 3 − q)/3. There are (q − 5)/4 values
+λ ̸= 0, 1 with λ and 1 − λ both squares. Hence q(q − 1)(q − 5)/4 ordered triples of roots qualify,
+and N4 = q(q − 1)(q − 5)/24. The second-moment identity of Corollary 5.6(b) holds verbatim,
+and gives N1 + 2N2 + 4N4 = q(q − 1)2 , hence N2 = q(q − 1)2 /4 and N0 = q(q − 1)(3q + 1)/8. □
+Remark 6.1. The four values have limiting frequencies 3/8, 1/3, 1/4, 1/24, the Haar frequencies
+of |tr|2 on G8 (whose image in PGL2 is S4 ). The map G8 → S4 → S3 corresponds to the action
+of Frobenius on the roots of f : 3-cycles give |S|2 = q, and so on.
+
+                      7. Characters of order 10: proof of Theorem D
+                                                                                        √
+  Let m = 10, d = 3, q ≡ 1 (mod 10), ζ = ζ5 , so Z[ζ10 ] = Z[ζ], and ϕg = (1 +              5)/2.
+12                       DRAFT PREPARED FOR JOSH (CYBEATS INNOVATION)
+
+Lemma 7.1. det(f )/J 2 ∈ µ5 .
+Proof. By Theorem 4.2, det(f )/J 2 = γ1 γ2 is a root of unity. It lies in Q(ζ), so it is in µ10 = ±µ5 .
+To fix the sign, use Proposition 3.4: det(f )/J 2 = φ(D)χ(−D)R with R = g(χ2 )2 /(g(χ)g(χ3 )) =
+J(χ, χ2 )/J(χ, χ). Work modulo 1 − ζ, where χ ≡ φ on F×                   2
+                                                                q and χ ≡ 1. Then J(χ, χ ) ≡
+                                                                                                  2
+                                                                                                    2
+P
+  x̸=0,1 φ(x) = −1 and J(χ, χ) ≡ J(φ, φ) = −φ(−1), a unit. So R ≡ φ(−1) and det(f )/J ≡
+φ(D)φ(−D)φ(−1) = 1. Since −1 ̸≡ 1 (mod 1 − ζ), det(f )/J 2 ∈ µ5 .                                     □
+  (Version 2 proved this from Stickelberger congruences for q = p and Hasse–Davenport, which
+needed p ≡ 1 (mod 10).)
+Proof of Theorem D. By Theorem 4.2, γ1,2 are roots of unity and β = −(γ1 + γ2 ) ∈ Z[ζ]. Write
+γ2 /γ1 = eiθ and η = γ1 eiθ/2 . Then η 2 = γ1 γ2 ∈ µ5 by Lemma 7.1, so η√∈ µ10 ⊂ Q(ζ), and
+β = −ηc with c = 2 cos(θ/2). Thus c is a real element of Q(ζ), i.e. c ∈ Q(
+                                                                        √ √5), and c√= ξ + ξ −1
+for a root of unity ξ of some order n. Since [Q(c) : Q] = φ(n)/2 ≤ 2 and 2, 3 ∈/ Q( 5), we get
+c ∈ {0, ±1, ±2, ±ϕg , ±ϕ−1             2       2            2    −2
+                         g }. Hence |S| /q = c ∈ {0, 1, 4, ϕg , ϕg }.
+   Modulo 1 − ζ√we have β ≡ φ(−1)af , as in Lemma 5.3. On the other hand η ≡ ±1, ϕg ≡ 3 and
+ϕg ≡ 2 (mod 5), so β mod (1 − ζ) is 0 iff c = 0, ±1 iff c = ±1, and ±2 iff c ∈ ±{2, ϕg , ϕ−1
+  −1
+                                                                                          g }.
+Comparing with β ≡ φ(−1)af gives the three equivalences.                                     □
+Remark 7.2 (Ef [5]). Theorem F (proved in Section 10) refines Theorem D: normalised Frobenius
+on the χ-part reduces modulo 1 − ζ5 to Frobenius on Ef [5], through G16 ∼        = µ5 × SL2 (F5 ). In
+SL2 (F5 ), trace 0, trace ±1 and trace ±2 correspond to elements of order 4, of order 3 or 6, and to
+±1 or ±unipotent; their |tr|2 in 2I are 0, 1 and {4, ϕ2g , ϕ−2
+                                                            g } respectively. Theorem G (Section 11)
+decides between ϕ2g and ϕ−2 g  and gives the exact counts.
+
+                     8. Congruences for m = 6 and the cases d = 4, 5
+Proposition 8.1. Let m = 6 and d ∈ {3, 4, 5}, and q ≡ 1 (mod 6). Then |S(f )|2 /q is an integer
+with
+                                      2
+    (i) |S(f )|2 /q ≡
+                        P
+                          x φ(f (x))     (mod 3);
+   (ii) |S(f )|2 /q is even iff n0 ≡ n1 ≡ n2 (mod 2), where nj = #{x ∈ Fq : ψ(f (x)) = ω j }.
+Hence |S(f )|2 /q ∈ {0, 1, 3, 4, 7, 9} for d = 4, and ∈ {0, 1, 3, 4, 7, 9, 12, 13, 16} for d = 5.
+Proof. (i) N (β) = β β̄ ≡ β 2 (mod 1 − ω); use Lemma 5.3 and P     (1 − ω) ∩ Z = 3Z. (ii) Since 2 is
+inert, N (β) is even iff β ∈ 2Z[ω]. By Lemma 5.4 this holds iff      ψ̄(f (x)) = n0 + n1 ω̄ + n2 ω ≡ 0
+(mod 2), i.e. iff n0 ≡ n1 ≡ n2 . The last sentence lists the Löschian numbers ≤ (d − 1)2 .          □
+   For d = 4, x φ(f (x)) = #Cf (Fq ) − q − 2 for the genus-one curve Cf : y 2 = f (x), which has
+               P
+two rational points at infinity. Since q + 2 ≡ 0 (mod 3), (i) says: 3 | |S|2 /q iff 3 | #Cf (Fq ). This
+is consistent with Theorem F(ii). For d = 5 and the genus-2 curve y 2 = f (x), (i) relates |S|2 /q
+modulo 3 to a1 (Jac).
+   The values 4 and 7 for d = 4, and 9, 12, 13 for d = 5, are compatible with all the elementary
+constraints above, but never occur in the data. Theorem E (Section 9) excludes them.
+
+                                          9. Monodromy
+   Fix one of the five cases (m, d) and a prime p > d with p ∤ m; let q0 = pr , where r is the order
+of p in (Z/m)× , and let χ be a character of order m of F× q0 . Let k be the order of φχ (k = 3, 4, 5
+for m = 6, 4, 10). Let X = Xd be the scheme of monic squarefree polynomials of degree d
+over Fq0 , the complement in Ad of the discriminant hypersurface ∆ = {D = 0}. Fix ℓ ̸= p, a
+finite extension Eλ of Qℓ containing ζm , and its valuation ring O. Let Fχ = R1 π! Lχ(f (x)) , where
+π : A1 × X → X. This is a lisse sheaf of rank d − 1, pure of weight 1, with tr(Frobf | Fχ ) = −S(f )
+                          CHARACTER SUMS OF FINITE MONODROMY TYPE                                    13
+
+for f ∈ X(Fq0n ) (Grothendieck–Lefschetz, since Hc0 = Hc2 = 0; here S is formed with χ ◦ NFqn /Fq0 ).
+                                                                                                0
+Let F ′ = Fχ ⊗(−J0 )− deg with J0 = J(χ, χ) over Fq0 . By Hasse–Davenport, J over Fq0n is −(−J0 )n ,
+so the Frobenius eigenvalues of F ′ at f ∈ X(Fq0n ) are −αi /J = −γi . Write V for the geometric
+generic stalk, and G = Ggeom ⊆ Garith ⊆ GL(V ) for the monodromy groups of F ′ (Zariski closures
+of the images of π1 (XFp ) ⊆ π1 (X)). When p ≡ 1 (mod m) we have q0 = p, as in version 2.
+
+Lemma 9.1 (finiteness). Ggeom is finite.
+Proof. By Theorem 4.2 over every Fq0n , and Corollary 4.3(i), the Frobenius eigenvalues of F ′ are
+roots of unity, each a root of a polynomial of degree d − 1 over Q(ζm ). Their orders therefore
+divide a fixed integer N . So (FrobN x − 1)
+                                             d−1 = 0 for every closed point x. This is a Zariski-
+
+closed condition, and Frobenius elements are dense in Garith (Chebotarev), so g N is unipotent for
+every g ∈ Garith . By Weil II [21, 1.3.9], G0geom is semisimple. A maximal torus of it consists of
+semisimple elements with tN = 1, hence is trivial, so G0geom = 1.                               □
+Lemma 9.2 (irreducibility). V is an irreducible representation of Ggeom .
+Proof. Write Q = q0n . For x ̸= y in FQ the pair (f (x), f (y)) is equidistributed over F2Q as f runs
+over monic polynomials of degree d ≥ 2. Hence f monic |S(f )|2 = Qd (Q − 1). The Qd−1 non-
+                                                    P
+
+squarefree f contribute O(Qd ) by Weil’s bound. So x∈X(FQ ) |tr(Frobx | F ′ )|2 = Qd (1+O(Q−1 )).
+                                                      P
+
+On the other hand, by Grothendieck–Lefschetz and Weil II this sum is Qd j enj + O(Qd−1/2 ),
+                                                                                 P
+
+where the ej (of absolute value 1) are the eigenvalues of Frobenius on End(V )Ggeom , a space of
+dimension r = dim EndGgeom (V ). Hence j enj → 1, and the Cesàro mean of | j enj |2 , which is
+                                          P                                         P
+at least r, equals 1. So r = 1. Since Ggeom is finite, V is semisimple, hence irreducible.         □
+Lemma 9.3 (no p-torsion). Garith is finite, and p ∤ |Ggeom |.
+Proof. Garith normalises the finite irreducible group Ggeom . Its image in PGL(V ) embeds in
+Aut(Ggeom ) by Schur’s lemma, and its scalars have bounded order because det F ′ has Frobenius
+traces in a finite set of roots of unity. So Garith is finite and Garith /Ggeom is cyclic of some order
+k0 . Let n be a multiple of k0 and large. Chebotarev’s theorem for the finite étale Garith -torsor
+trivialising F ′ (Lang–Weil) shows that every g ∈ Ggeom is Frobx for some x ∈ X(Fq0n ). Its
+eigenvalues are then of the form −γ with [Q(ζm , γ) : Q(ζm )] ≤ d − 1. An element of order p would
+have an eigenvalue ζp , and [Q(ζm , ζp ) : Q(ζm )] = p − 1 > d − 1 because p ∤ m and p > d. (This
+is the only place where p > d is used. It fails exactly for p = 3 in the cases (4, 3), (10, 3) and
+for p = 5 in the case (6, 5); there p divides |G8 | = 96, |G16 | = 600, |G32 | = 155520, so a different
+argument would be needed.)                                                                           □
+Lemma 9.4. Let k be algebraically closed of characteristic p. Every connected Γ-torsor over Adk
+with p ∤ |Γ| is trivial.
+Proof. For d = 1 the cover is tamely ramified at ∞, and Riemann–Hurwitz gives 2g − 2 =
+−2n + (n − n/e) < 0, so g = 0 and n = 1. For d ≥ 2 the preimage of a general line is irreducible
+by Bertini’s theorem (Jouanolou [16, Thm. 6.3]), and it is a prime-to-p torsor over A1k , hence
+trivial.                                                                                      □
+Lemma 9.5 (local monodromy at the discriminant). Let T generate the image in Ggeom of the
+tame inertia group at the generic point of ∆. Then T is a complex reflection whose nontrivial
+eigenvalue has order k.
+Proof. Determinant.   By Proposition 3.4 and Hasse–Davenport, det(Frobf | Fχ ) =
+ n
+c · (φχ)(ND(f )) for f ∈ X(Fq0n ), with c independent of f and n. (The n-independent
+14                       DRAFT PREPARED FOR JOSH (CYBEATS INNOVATION)
+
+signs cancel: (−1)d−1 · (−1)d+1 = 1.) By Chebotarev, det Fχ ∼           = Lφχ (D) ⊗ cdeg . The dis-
+criminant vanishes to order exactly 1 along ∆: on the curve fs = (x2 − s)g(x) one has
+D(fs ) = 4s · disc(g) · Res(x2 − s, g)2 . Hence det T is a primitive k-th root of unity.
+   Invariants. Take g squarefree with g(0) ̸= 0, put f0 = x2 g, and let S be the strict henselisation
+at s = 0 of the curve s 7→ fs = (x2 − s)g, which meets ∆ transversally at f0 . Since p ∤ |Ggeom |,
+the sheaf is tamely ramified along ∆, and by Abhyankar’s lemma [19, XIII 5.3] the inertia of S
+at its closed point maps onto the group generated by a conjugate of T . Let K = j! Lχ(fs (x)) on
+P1S . Away from (x, s) = (0, 0) the branch divisor is étale over S and K is tame along it, so K is
+locally acyclic there [20, XIII]. At (0, 0) we have K(0,0) = 0, and Ψ0(0,0) K = 0: on the Milnor fibre,
+                                                                             √
+K has nontrivial monodromy around each of the two branches x = ± s. Hence Φ0 K = 0, and
+the exact sequence of vanishing cycles shows that the specialisation map
+                                      Hc1 (A1F , Lχ(f0 ) ) −→ V ⟨T ⟩
+                                             p
+
+is injective. The source has dimension d − 2: Lχ(x2 g) is ramified at the d − 1 points 0 and roots
+of g (as χ2 ̸= 1) and at ∞. So dim V T ≥ d − 2. Since T has finite order it is diagonalisable, and
+det T ̸= 1 forces T to be a reflection with eigenvalue det T .                                   □
+Lemma 9.6 (normalisers; exact computation). Let G ⊂ GLr (Z[ω]) be the image of Br+1 under
+the reduced Burau representation at t = −ω, r = 2, 3, 4. Then |G| = 24, 648, 155520 (G =
+G4 , G25 , G32 ), and NGLr (C) (G) = C× G.
+Proof. The orders are computed by enumeration (burau.py). An element of the normaliser in-
+duces an automorphism α of G preserving the character of Cr . Then α maps the generating re-
+flections ri to reflections si with the same character value that satisfy Coxeter’s relations (s3i = 1,
+braid relations for adjacent indices, commutation otherwise) and generate G. Conversely, each
+such tuple defines an automorphism. Exhaustive search (normalizer.py) finds exactly |G/Z(G)|
+such tuples, namely 12, 216 and 25920, so every such α is inner. By Schur’s lemma the normaliser
+is then C× G.                                                                                        □
+Theorem 9.7 (Theorem E). In the five cases, with p > d, Ggeom is an irreducible finite
+complex reflection group generated by reflections of order k, namely G25 , G32 , G8 , G16 for
+                                                                             ×
+(6, 4), (6, 5), (4, 3), (10, 3), and G4 or G5 for (6, 3). Moreover Garith ⊆ Qℓ · Ggeom , except possibly
+for (6, 3) with Ggeom = G5 .
+Proof. By Lemmas 9.1–9.3, G = Ggeom is finite, irreducible and of order prime to p. Let H ◁ G
+be generated by the conjugates of T . The torsor over XFp trivialising F ′ , divided by H, is a
+G/H-torsor that is unramified at the generic point of ∆. By Zariski–Nagata purity [19, X 3.1]
+it extends to an étale torsor over Ad , which is trivial by Lemma 9.4. So G = H is generated by
+reflections of order k (Lemma 9.5).
+   In an imprimitive group G(m′ , p′ , n) every reflection of order > 2 is diagonal, and a group gener-
+ated by diagonal reflections is reducible. So G is primitive, and the Shephard–Todd tables [31, 18]
+give the possibilities:
+      • rank 3, order 3: only G25 (the reflections of order 3 in G26 generate G25 );
+      • rank 4, order 3: only G32 ;
+      • rank 2, order 4: only G8 ;
+      • rank 2, order 5: only G16 ;
+      • rank 2, order 3: G4 , G5 , G20 .
+G20 contains elements of order 5, and as in the proof of Lemma 9.3 these would give Frobenius
+eigenvalues of degree 4 > d − 1 = 2 over Q(ω).
+   For the normaliser: in ranks 3, 4 and for G4 , Lemma 9.6 applies; all these groups are conjugate
+over Qℓ ∼= C to the Burau models. For G8 and G16 , the image in PGL2 is S4 , resp. A5 , which is
+                             CHARACTER SUMS OF FINITE MONODROMY TYPE                                                      15
+
+a maximal finite subgroup of PGL2 (C). Since Garith is finite and normalises G, we get Garith ⊆
+  ×
+Qℓ G.                                                                                         □
+Corollary 9.8 (value sets and equidistribution). Let q ≡ 1 (mod m) with p > d. For every
+squarefree f : |S(f )|2 /q ∈ {0, 1, 3, 9} if (m, d) = (6, 4), and ∈ {0, 1, 3, 4, 7, 16} if (m, d) = (6, 5).
+As q → ∞ through powers of a fixed p, the proportion of f with |S(f )|2 /q = v tends to the Haar
+frequency of {g ∈ G : |tr g|2 = v}:
+    (m, d) k              group            order   image in PGLd−1     |tr|2 (Haar frequency)
+     (6, 3)   3 G4 ∼
+                   = SL2 (F3 ) (G5 : same)   24          A4            0 ( 41 ), 1 ( 23 ), 4 ( 12
+                                                                                                1
+                                                                                                   )
+                                                                           3          1        1          1
+     (4, 3)   4            G8                96           S4           0 ( 8 ), 1 ( 3 ), 2 ( 4 ), 4 ( 24    )
+    (10, 3)   5    G16 ∼
+                       = µ5 × SL2 (F5 )     600          A5                 1      −2 1
+                                                                       0 ( 4 ), ϕg ( 5 ), 1 ( 3 ), ϕ2g ( 15 ), 4 ( 60
+                                                                                                    1              1
+                                                                                                                      )
+                                                                             7          5        1          1
+     (6, 4)   3           G25               648   Hessian group, 216   0 ( 27 ), 1 ( 8 ), 3 ( 9 ), 9 ( 216 )
+     (6, 5)   3    G32 ∼
+                       = µ3 × Sp4 (F3 )    155520     PSp4 (F3 )             53
+                                                                       0 ( 192  ), 1 ( 13582
+                                                                                             ), 3 ( 121
+                                                                                                        ),
+                                                                             13           1              1
+                                                                       4 ( 432 ), 7 ( 324 ), 16 ( 25920       )
+
+Proof. Normalised Frobenius is λg with |λ| = 1, so |S(f )|2 /q = |tr g|2 . The table lists the values,
+computed in refgroups2.py and burau.py. All Frobenii of degree-n points lie in one coset λn G,
+and Chebotarev gives equidistribution in that coset. The function |tr|2 has the same distribution
+on λn G as on G.                                                                                    □
+Remark 9.9. Hypothesis M of version 1 (“geometric monodromy in characteristic p equals the
+complex one”) is no longer needed. The argument never compares with characteristic 0: the
+arithmetic input of Theorem 4.2 replaces the specialisation theorem. For (6, 3), G4 and G5 have
+the same |tr|2 distribution (rank2 groups.py), so Theorem B cannot distinguish them; it does
+not matter for any statement here.
+
+                           10. Torsion theorems: proof of Theorem F
+  Now take ℓ = 3 if m = 6 and ℓ = 5 if m = 10 (so ℓ ̸= p). Let O = Zℓ [ζm ], with uniformiser
+ϖ = 1 − ω, resp. 1 − ζ5 , and residue field Fℓ . Put
+                                        Λf = Hc1 (A1F , Lχ(f ) ⊗ O),
+                                                      q
+
+a module for Garith .
+Lemma 10.1 (the congruence). Λf is free of rank d − 1 over O, and there is a canonical isomor-
+phism, equivariant for geometric and arithmetic monodromy,
+                                    Λf /ϖΛf ∼
+                                            = Hc1 (AF1 , Lφ(f ) ⊗ Fℓ ).
+                                                          q
+
+                                                            ×
+Proof. The composite of χ : F×              ×       ×
+                             q → µm ⊂ O with O → Fℓ is φ: ω, resp. ζ5 , maps to 1, and −1 to
+                                                                      ϖ
+−1. So Lχ ⊗O/ϖ ∼ = Lφ ⊗Fℓ . In the long exact sequence for 0 → Lχ ⊗O − → Lχ ⊗O → Lφ ⊗Fℓ → 0,
+we have Hc0 = 0 (affine curve). Also Hc2 (Lχ ⊗ O) = 0: the coinvariants are killed by ζm − 1, a
+unit in O for m = 6, 10. So Hc1 is torsion-free and Hc1 (Lχ ⊗ O)/ϖ ∼
+                                                                   = Hc1 (Lφ ⊗ Fℓ ).         □
+Lemma 10.2 (the curve y 2 = f (x)). Let Cf be the smooth projective curve y 2 = f (x), Uf its
+affine part, and Jf = Jac(Cf ). Then Hc1 (A1 , Lφ ⊗ Fℓ ) ∼   = Hc1 (Uf , Fℓ ), equivariantly.
+    (a) If d is odd, this is H 1 (Cf , Fℓ ) ∼
+                                            = Jf [ℓ](−1) ∼
+                                                         = Jf [ℓ]; the last step uses µℓ ⊂ Fq .
+    (b) If d = 4, there is an extension 0 → Fℓ e → Hc1 (Uf , Fℓ ) → Ef [ℓ] → 0, where e comes from
+        H 0 ({∞+ , ∞− }) and is fixed by geometric and arithmetic monodromy. Under Poincaré du-
+        ality the affine plane {ξ : ξ(e) = 1} in Hc1 (Uf , F3 )∨ = H 1 (Uf , µ3 ) corresponds, Frobenius-
+        equivariantly, to the Ef [3]-torsor {R ∈ Ef (Fq ) : 3R = [∞− − ∞+ ]}.
+16                       DRAFT PREPARED FOR JOSH (CYBEATS INNOVATION)
+
+Proof. x : Uf → A1 is a double cover with x∗ Fℓ = Fℓ ⊕ (Lφ ⊗ Fℓ ) (ℓ odd), and Hc1 (A1 , Fℓ ) = 0. (a)
+Removing one point does not change H 1 . (b) The localisation sequence gives the extension, with
+e the image of 1∞+ − 1∞− ; since f is monic, ∞± are rational. By Kummer theory H 1 (Uf , µ3 )
+consists of classes of functions h with div(h)|Uf ∈ 3 Div, modulo cubes. Pairing with e gives
+ord∞+ (h) mod 3. So ξ(e) = 1 means div(h) = −3D + ∞+ − ∞− , i.e. 3[D] = [∞+ − ∞− ] with
+[D] well defined in Pic0 . Replacing D by −D (or e by −e) gives the torsor in the statement; the
+count of rational points is the same.                                                               □
+Lemma 10.3 (finite-group facts; exact computation). Let O and ϖ be as above. Let G ⊂
+GLr (Z[ζm ]) be the Burau model (at t = −ω or t = −ω 2 for m = 6, at t = −ζ5 for m = 10).
+  (a) G25 : there are exactly two G-stable O-lattices up to homothety. For exactly one of them,
+       Λ0 , the reduction Λ0 /ϖΛ0 has a nonzero G-fixed vector e, which spans the fixed space.
+       For every g ∈ G, |tr g|2 = #{ξ ∈ (Λ0 /ϖΛ0 )∨ : ξ(e) = 1, ξ ◦ ḡ = ξ}.
+   (b) G32 : the stable lattice is unique up to homothety. Reduction G → GL4 (F3 ) has kernel
+       µ3 and image Sp4 (F3 ) (for an invariant alternating form), and |tr g|2 depends only on
+       ḡ. Equivalently, |tr g|2 = |χ4 (ḡ)|2 , where χ4 is the character of the representation of
+       [G, G] ∼ = Sp4 (F3 ) on C4 .
+   (c) G4 : the lattice is unique; reduction is onto SL2 (F3 ); |tr g|2 is the number of ḡ-stable lines
+       in F23 .
+  (d) G16 : the reduction modulo 1 − ζ5 of the standard lattice is irreducible, so the lattice is
+       unique. Reduction maps onto SL2 (F5 ) with kernel µ5 , |tr g|2 depends only on ḡ, and it
+       equals 4 iff ḡ = ±1.
+Proof. Exact enumeration with integer models (lattices.py, lemma test.py, g32 classfn.py,
+g16 reduction.py). Stable lattices up to homothety are found by repeatedly passing from L to
+ϖL + (lift of a G-stable subspace of L/ϖL) until no new lattice appears. In (a) all 648 elements
+were checked, for both conjugate models. In (b) the 155520 elements have exactly 51840 distinct
+reductions, with no clash of |tr|2 . The commutator subgroup [G, G] ∼
+                                                                    = Sp4 (F3 ) meets the kernel
+µ3 trivially, which gives the character description.                                          □
+Proof of Theorem F. For parts (ii), (iii) and m = 10 we use Theorem 9.7, so we need p > d. For
+(ii) this is automatic (p ≥ 5), and for (iii) and m = 10 it is the hypothesis p ̸= 5, resp. p ̸= 3. Part
+(i) was proved elementarily in Corollary 5.5; it also follows from Lemma 10.3(c) when Ggeom = G4 .
+We do d = 4 in detail. Part (iii) and the case m = 10 are the same, with Lemma 10.2(a) and
+Lemma 10.3(b),(d) replacing Lemma 10.2(b) and Lemma 10.3(a).
+   By Theorem 9.7, Ggeom acts on Λf ⊗ O[1/ϖ] through a reflection representation of G25 . The
+representation is absolutely irreducible and defined over Q3 (ω), so it is isomorphic over Q3 (ω)
+to one of the two Burau models. Thus Λf corresponds to a G-stable lattice. Its reduction is
+Hc1 (Uf , F3 ) (Lemmas 10.1 and 10.2), which contains the G-fixed vector e. By Lemma 10.3(a),
+Λf ∼= Λ0 .
+   Theorem 9.7 gives Frobf = (−J)λg on Λf with g ∈ G and λ a root of unity. As Frobf , g and
+J preserve Λf , λ ∈ O× ∩ µ∞ = µ6 . Reducing modulo ϖ, Frobf = ±ḡ. Both Frobf and ḡ fix e, so
+the sign is +.
+   Hence
+      |S(f )|2
+               = |tr g|2 = #{ξ : ξ(e) = 1, ξ ◦ Frobf = ξ} = #{R ∈ Ef (Fq ) : 3R = [∞− − ∞+ ]},
+         q
+by Lemma 10.3(a) and Lemma 10.2(b).
+  For d = 5 the same argument gives |S(f )|2 /q = |χ4 (±Frobf )|2 = |χ4 (Frob | Jf [3])|2 , since
+−1 ∈ Sp4 (F3 ) lifts to −1 ∈ G32 . The invariant alternating forms on V form a 1-dimensional space
+(g32 classfn.py), so the G-invariant form is a multiple of the Weil pairing. Hence Sp(V ) =
+                          CHARACTER SUMS OF FINITE MONODROMY TYPE                                    17
+
+Sp(Jf [3]). The two characters of degree 4 are exchanged by the outer automorphism of Sp4 (F3 ) and
+have the same |χ4 |2 , so the statement does not depend on the identification Sp(Jf [3]) ∼
+                                                                                         = Sp4 (F3 ).
+                                                                            2
+For m = 10 the analogous outer automorphism of SL2 (F5 ) does change |tr ρ| on the two unipotent
+classes, which is why ρ must be the lift “determined by χ” (via the congruence). The criterion for
+|S|2 = 4q is independent of this choice. For m = 10, use ℓ = 5, Lemma 10.3(d) and the normaliser
+statement of Theorem 9.7.                                                                         □
+Remark 10.4 (numerical confirmation). Each part of Theorem F was also checked directly
+against point counts and group structures:
+     • part (ii): all squarefree quartics for q = 7, 13, 19 (torsor exhaustive.py);
+     • part (iii): 520 random quintics for q = 7, 13, 19, computing dim Jf (Fq )[3] and
+        dim Jftw (Fq )[3] by Cantor’s algorithm and the characteristic polynomial of Frobenius on
+        Jf [3] from LJf (genus2 theorem check.py). Every value of |S|2 /q is the one the Sp4 (F3 )
+        class allows; in several classes only dim Jf (Fq )[3] separates the values;
+     • the m = 10 part: all cubics for q = 11, 31, 41; |S|2 = 4q exactly when Ef (Fq ) or its
+        quadratic twist contains Ef [5] (m10 e5 check.py).
+Remark 10.5 (the 2-adic side). Modulo 2 the sextic character becomes the cubic character ψ̄,
+and Hc2 (Lχ ⊗ Z2 [ω]) = 0 because ζ6 − 1 = ω 2 is a unit. So the same argument identifies Λf /2Λf
+with Hc1 (A1 , Lψ̄(f ) ⊗ F4 ), i.e. with (2-torsion-type) cohomology of the trigonal curve y 3 = f (x).
+For d = 3 this is the source of the “2D is a cube” condition in Theorem B. That condition says
+the j = 0 curve y 3 = f (x) has rational 2-torsion, while the “3 | af ” condition comes from Ef [3].
+
+             11. Order 10: which unipotent class gives ϕ±2
+                                                        g , and exact counts
+
+  Throughout, m = 10, d = 3, q ≡ 1 (mod 10), ζ = e2πi/5 , and ιχ , ζχ are as in the introduction:
+χ2 (y) = ι
+         χ (y
+              (q−1)/5 ) and ι (ζ ) = ζ. If χ is replaced by χ ◦ N over an extension field, ι does not
+                             χ χ                                                            χ
+                                    n
+change, because (Ny)(q−1)/5 = y (q −1)/5 .
+11.1. The Weil-pairing invariant of a unipotent element. Let M be a 2-dimensional F5 -
+vector space with a nondegenerate alternating pairing e : M × M → µ5 (below, M = E[5] with
+the Weil pairing). For u ∈ SL(M ) with (u − 1)2 = 0 put w(u) = e(Q, uQ) for any Q with uQ ̸= Q,
+and w(1) = 1.
+Lemma 11.1. w(u) is well defined up to w 7→ w−1 , and the pair {w(u), w(u)−1 } depends only on
+the SL(M )-conjugacy class of u. The nontrivial unipotent elements form two conjugacy classes.
+If (P, Q) is a basis with e(P, Q) = ξ and u = 10 1b , then w(u) = ξ −b . So one class has w ∈ {ξ ±1 }
+(b = ±1) and the other w ∈ {ξ ±2 } (b = ±2). Moreover w(u−1 ) = w(u)−1 .
+Proof. Write u = 1 + N , N ̸= 0, N 2 = 0, so ker N = im N = L is a line and w = e(Q, N Q). Any
+other choice is Q′ = cQ + l with c ∈ F×                    ′    ′                        c2
+                                       5 , l ∈ L, and e(Q , N Q ) = e(cQ + l, cN Q) = w , since e
+                                         2
+vanishes on L × L. As c2 = ±1 in F5 , wc ∈ {w, w−1 }. Conjugation by h ∈ SL(M ) preserves e, so
+w(huh−1 ) = e(hQ, huQ) = w(u). The formula w(u) = e(Q, Q + bP ) = ξ −b is immediate. Finally,
+there are 24 nontrivial unipotents in SL2 (F5 ), each with centraliser {±1} × {unipotents} of order
+10, so they form two classes of 12.                                                              □
+11.2. The rule.
+Proposition 11.2. Let p ̸= 3. Let G = Ggeom ∼  = G16 act on Λ as in Section 10 (with ℓ = 5),
+and let g 7→ ḡ ∈ SL(Ef [5]) be the reduction modulo ϖ = 1 − ζ5 , transported to Ef [5] by the
+isomorphism of Lemmas 10.1 and 10.2(a). If ḡ = ±u with u unipotent, then
+                                                                   2
+                                 |tr g|2 = ιχ (w(u)) + ιχ (w(u))−1 ,
+18                       DRAFT PREPARED FOR JOSH (CYBEATS INNOVATION)
+
+where w is formed with the Weil pairing of Ef [5].
+
+Proof. By Lemma 10.3(d), |tr g|2 depends only on ḡ; call it Φ(ḡ). Then Φ is a class function on
+SL(Ef [5]) with Φ(−x) = Φ(x) (the element −1 of SL2 (F5 ) lifts to −1 ∈ G). The right-hand side,
+F (u), is also a class function by Lemma 11.1, and F (1) = 4 = Φ(1). So it suffices to find, for
+each of the two nontrivial unipotent classes, one element on which Φ and F agree. We take local
+monodromy at the discriminant.
+    Let σ be an element of the inertia group at the generic point of ∆ (Lemma 9.5), and let
+t5 (σ) ∈ µ5 (Fq ) be its tame character: σ(D1/5 ) = t5 (σ)D1/5 for the local equation D of ∆. As σ
+varies, t5 (σ) takes every value in µ5 .
+    The χ-side. By Lemma 9.5, σ acts on V as a reflection T whose nontrivial eigenvalue is det T .
+By its proof, det Fχ ∼ = Lφχ (D)⊗(constant), and φχ = χ6 = (χ2 )3 . Inertia acts on a Kummer sheaf
+Lψ (D), for ψ of order 5, through ψ evaluated at the tame character, raised to a universal exponent
+ϵ0 = ±1 that depends only on conventions. Hence det T = ιχ (t5 (σ))3ϵ0 . Put z = ιχ (t5 (σ)). If
+z ̸= 1 then |tr T |2 = |1 + z ±3 |2 = |1 + z ∓2 |2 = |z + z −1 |2 .
+    The Ef [5]-side. At the generic point of ∆ two roots of f collide, Ef acquires a node, and
+∆Ef = 16D vanishes to order 1. Over the strict henselisation, Ef is a Tate curve Gm /qTZ with
+v(qT ) = v(∆Ef ) = 1, so qT = D · (unit) and t5 computed with qT equals t5 computed with D.
+                                              1/5
+Then Ef [5] is spanned by µ5 and Q0 = qT , and σ(Q0 ) = t5 (σ) · Q0 . So σ acts on Ef [5] as a
+transvection uσ with w(uσ ) = e5 (Q0 , t5 (σ)Q0 ) = e5 (Q0 , t5 (σ)) = t5 (σ)±1 (Weil pairing on the
+                    1/5
+Tate curve: e5 (ξ, qT ) = ξ ±1 for ξ ∈ µ5 ; see [9, Ch. V], [7, Ch. 8]). The sign is again a universal
+convention.
+   The isomorphism Λ/ϖΛ ∼    = Ef [5] is one of sheaves on X, so it is equivariant for σ, and T̄ = uσ .
+Thus Φ(uσ ) = |tr T |2 = |z + z −1 |2 = F (uσ ), the signs ϵ0 and ± being irrelevant. By Lemma 11.1,
+uσ lies in the class with w ∈ {ζχ±1 } when t5 (σ) = ζχ±1 , and in the other class when t5 (σ) = ζχ±2 .
+Both classes are reached.                                                                           □
+Remark 11.3. The proof gives more. The element s = λ−3 T (with λ = det T ) is the unique
+element of order 5 of [G, G] ∼
+                             = 2I over uσ , and its eigenvalues are z ±1 . So the lift ρ : SL2 (F5 ) → 2I
+of Theorem F is the one with tr ρ(u) = ιχ (w(u)) + ιχ (w(u))−1 for unipotent u ̸= 1 of order 5.
+In a basis with e5 (P, Q) = ζχ : tr ρ 10 1b = ζ b + ζ −b . Replacing χ by χ3 (the Galois conjugate
+√       √
+  5 7→ − 5) replaces ιχ by ι3χ and swaps the two classes, as it must.
+
+Proof of the first part of Theorem G. By Theorem 9.7, normalised Frobenius −Frobf /J on Λ is λg
+with g ∈ G and λ ∈ O× ∩µ∞ = µ10 , and |S(f )|2 /q = |tr g|2 . Modulo ϖ, λ ≡ ±1 and −J ≡ φ(−1),
+so ḡ = ±Frob|Ef [5] . (The Tate twist in Lemma 10.2(a) is invisible because q ≡ 1 (mod 5).) If
+af ≡ 2ε (mod 5), the characteristic polynomial of Frob on Ef [5] is X 2 − 2εX + 1 = (X − ε)2 , so
+ε Frob = u is unipotent and w(u) = e5 (Q, ε Frob(Q)). Proposition 11.2 gives the formula. The
+three cases follow from |ζ ±1 + ζ ∓1 |2 = (2 cos 72◦ )2 = ϕ−2
+                                                           g and |ζ
+                                                                    ±2 + ζ ∓2 |2 = (2 cos 144◦ )2 = ϕ2 .
+                                                                                                     g
+The matrix form is Lemma 11.1 with ξ = ζχ .                                                          □
+
+11.3. Exact counts via twisted modular curves.
+Lemma 11.4. For a set C of Fq -isomorphism P classes of elliptic curves, the number of monic
+squarefree cubics f with Ef ∈ C is q(q − 1) E∈C 1/#AutFq (E).
+
+Proof. The group of substitutions x 7→ u2 x + t (u ∈ F×                                   −6   2
+                                                            q , t ∈ Fq ), acting by f 7→ u f (u x + t),
+has order q(q − 1). Its orbits on monic squarefree cubics are the Fq -isomorphism classes of
+elliptic curves, because p is odd and every isomorphism between models y 2 = f (x) has the form
+(x, y) 7→ (u2 x + t, u3 y). The stabiliser of f is AutFq (Ef ).                                      □
+                           CHARACTER SUMS OF FINITE MONODROMY TYPE                                       19
+
+   For g ∈ SL2 (F5 ) let Z(g) be its centraliser and c(g) the number of pairs ±v, v ∈ F25 \ 0, with
+gv = ±v. Identify each E[5] with F25 by   P symplectic bases (P, Q) with e5 (P, Q) = ζχ . For a
+conjugacy class C of SL2 (F5 ) put MC = 1/#AutFq (E) over the E/Fq whose Frobenius on E[5]
+lies in C. (This is independent of the basis, since symplectic bases form an SL2 (F5 )-torsor.)
+Proposition 11.5. For every q ≡ 1 (mod 5) and every g ∈ SL2 (F5 ), MC(g) = (q+1−c(g))/|Z(g)|.
+                                                                                                     ∼
+Proof. Let Y (5) be the moduli scheme over Z[1/5, ζ5 ] of pairs (E, ϕ), ϕ : (Z/5)2 −      → E[5] with
+e5 (ϕe1 , ϕe2 ) = ζ5 . It is fine because 5 ≥ 3, and its compactification X(5) is a smooth proper curve
+of genus 0 with 12 cusps. The cusps are defined over Z[1/5, ζ5 ], and SL2 (F5 ) permutes them as
+it permutes the pairs ±v [4, 7]. Base change along ζ5 7→ ζχ gives a curve over Fq with all cusps
+rational. Let X(5)g be its twist by g, so that Fq -points of Y (5)g are Fq -isomorphism classes of
+pairs (E, ϕ) with E/Fq and ϕ−1 ◦ FrobE ◦ ϕ = g.
+    Pairs have no nontrivial automorphisms, so AutFq (E) acts freely on such ϕ, and
+                                        X #{ϕ : ϕ−1 FrobE ϕ = g}
+                        #Y (5)g (Fq ) =                              = |Z(g)| MC(g) ,
+                                                   #AutFq (E)
+                                       E/Fq
+
+because the symplectic ϕ form an SL2 (F5 )-torsor and ϕ−1 FrobE ϕ runs through the class of FrobE
+with fibres of size |Z(g)|. On the other hand X(5)g is a smooth projective curve of genus 0 over
+a finite field, so X(5)g ∼
+                         = P1 and has q + 1 points. Its rational cusps are the cusps fixed by g, of
+which there are c(g). So #Y (5)g (Fq ) = q + 1 − c(g).                                           □
+Proof of the counts in Theorem G. The classes of SL2 (F5 ) (order 120) and the data needed are:
+
+             class                    size    |Z(g)|   c(g)         MC            |S|2 /q   reason
+             1, −1                    1, 1     120     12     (q − 11)/120 each     4       Thm. F
+             ±u, w ∈ {ζχ±1 }         12, 12    10       2      (q − 1)/10 each     ϕ−2
+                                                                                    g       Prop. 11.2
+             ±u, w ∈ {ζχ±2 }         12, 12    10       2      (q − 1)/10 each      ϕ2g     Prop. 11.2
+             order 4 (trace 0)        30        4       0          (q + 1)/4        0       Thm. D
+             order 3, 6 (trace ∓1)   20, 20     6       0       (q + 1)/6 each      1       Thm. D
+
+                                      P g = ±u (one
+Here c(g) counts the fixed lines of g when           P line, i.e. two pairs ±v), and c(g) = 0 when
+g has no eigenvalue ±1. As a check, C MC = q = E 1/#Aut(E). Lemma 11.4 multiplies each
+MC by q(q−1), giving N0 = q(q−1)(q+1)/4, N1 = q(q−1)·2(q+1)/6, N4 = q(q−1)·2(q−11)/120,
+and Nϕ∓2
+       g
+          = q(q − 1) · 2(q − 1)/10. For p = 3, Theorem D (valid for all q) still identifies the classes
+with values 0 and 1, and the remaining classes together give q(q − 1)(5q − 7)/12.                    □
+Remark 11.6. (1) The same argument with X(3) (4 cusps) and Corollary 5.5 reproves Corol-
+lary 5.6: M±1 = (q − 3)/24, M±u = q/6 for the four classes of elements of order 3 and 6, and
+M = (q + 1)/4 for trace 0. Distributions of Frobenius modulo N over all E/Fq have been studied
+before (see e.g. [3] and the references there), so Proposition 11.5 is presumably known; we include
+the short proof to keep the notes self-contained.
+   (2) For p = 3 the exhaustive census over F81 gives Nϕ−2   g
+                                                                = Nϕ2g = 103680 = q(q − 1)2 /5 and
+N4 = 7560 = q(q − 1)(q − 11)/60 (Table 3), so the restriction p ̸= 3 is presumably an artefact of
+the method.
+
+                                       12. Remaining questions
+   (1) Small characteristic. Theorems E–G for p = 3 in the cases (4, 3), (10, 3) and p = 5 in the
+       case (6, 5). Here p divides the order of the expected monodromy group, so Lemma 9.3 is
+       not available and the sheaf might be wildly ramified at ∆. Theorem 4.2 and the value
+       sets of Theorems C, D do hold there, and the data (Tables 2 and 3) fit everything else.
+20                        DRAFT PREPARED FOR JOSH (CYBEATS INNOVATION)
+
+     (2) (6, 3): G4 or G5 ? Both give the same distribution of |tr|2 . The arithmetic monodromy
+         group, or the determinant, should decide.
+     (3) An explicit description of |χ4 |2 on Sp4 (F3 ) in terms of rational 3-torsion of Jf and its
+         quadratic twist, and LJf mod 3.
+     (4) Exact counts for d = 4, 5. The analogue of Proposition 11.5 would count Frobenius classes
+         on the E[3]-torsor of Theorem F(ii), resp. on Jf [3] for genus-2 curves with a rational
+         Weierstrass point. The limiting frequencies are known (Corollary 9.8), but exact formulas
+         would need the geometry of the corresponding twisted moduli spaces, which are not of
+         genus 0 in general.
+
+                                       13. Numerical evidence
+
+        Table 1. Exhaustive census over all monic squarefree f of degree d over prime Fq :
+        number of f with each value of |S(f )|2 /q. For (6, 3) and (4, 3) every entry agrees
+        with Corollary 5.6 and Theorem C, and for (10, 3) with Theorem G. In every case
+        S/J ∈ Z[ζm ] was confirmed.
+
+        (m, d) q              #f counts
+        (6, 3)  7, 13, 19            {0:84, 1:196, 4:14}, {546, 1352, 130}, {1710, 4332, 456}
+                31, 37               {7440, 19220, 2170}, {12654, 32856, 3774}
+                43, 61               {19866, 51772, 6020}, {56730, 148840, 17690}
+        (4, 3) 13, 37                {0:780, 1:728, 2:468, 4:52}, {18648, 16872, 11988, 1776}
+                41, 61               {25420, 22960, 16400, 2460}, {84180, 75640, 54900, 8540}
+        (10, 3) 11            1210   {0:330, ϕ−2               2
+                                               g :220, 1:440, ϕg :220}
+                31           28830   {7440, 5580, 9920, 5580, 4:310}
+                41, 61               {17220, 13120, 22960, 13120, 820}, {56730, 43920, 75640, 43920, 3050}
+                71          352870   {89460, 69580, 119280, 69580, 4970}
+        (6, 4) 7              2058   {0:588, 1:1302, 3:168}
+                13           26364   {7176, 16653, 2496, 9:39}
+                19          123462   {33060, 77805, 12312, 285}
+                31          893730   {236220, 561720, 93000, 2790}
+                37         1823508   {480408, 1145187, 191808, 6105}
+                43         3339294   {877716, 2095863, 353976, 11739}
+        (6, 5) 7             14406   {0:4242, 1:9072, 3:840, 4:252}
+                13          342732   {98280, 212160, 24024, 7956, 7:312}
+                19         2345778   {665190, 1443240, 174420, 59508, 3420}
+                31        27705630   {7778520, 16960224, 2157600, 753300, 55800, 16:186}
+
+
+   For (6, 4) the frequencies at q = 43 are 0.263, 0.628, 0.106, 0.0035, against the G25 Haar values
+0.259, 0.625, 0.111, 0.0046. For (6, 5) at q = 31 they are 0.281, 0.612, 0.078, 0.027, 0.0020, 0.0000067,
+against 0.276, 0.607, 0.083, 0.030, 0.0031, 0.0000386. The value 16 first appears at q = 31: 186
+polynomials, for which Frobenius is scalar.
+   The rule of Theorem G. For q ∈ {11, 31, 41, 61, 71, 101, 131, 151, 251} we sampled 340 squarefree
+cubics with |S|2 /q ∈ {ϕ±2g } (both values about equally often). For each, we computed ε, a point
+Q ∈ Ef [5] (or of the quadratic twist when ε = −1) over the field of definition of Ef [5], its Frobenius
+image, the Weil pairing w = e5 (Q, εFrob Q) by Miller’s algorithm, and ιχ (w). The rule held in all
+340 cases (ec5.py, rule m10b.py). Exhaustive counts over prime fields q = 11, 31, 41, 61, 71 are
+in Table 1.
+   Sharpness of (C). For (m, d) = (5, 3), (7, 3), (8, 3), (12, 3) (q = 11, 31; 29; 17; 13; 150 random
+cubics each) no γi was a root of unity, and |S|2 /q took many irrational values.
+P Explicit formulas.        Theorem B (both formulations), Corollary 5.5 and the formula
+   ψ̄(f (x)) = −1+φ(D)ψ̄(D)J ′ were checked for every squarefree cubic over Fq , q ∈ {7, 13, 19, 31}
+                                CHARACTER SUMS OF FINITE MONODROMY TYPE                                                  21
+
+       Table 2. Prime powers (random squarefree f ; script thm1 check.py). Since ver-
+       sion 3 every row is covered by Theorem 4.2; the column “p mod m” shows which
+       proof applies (1: elementary; otherwise crystalline). In everyQrow the determi-
+       nant formula held, every γi was a root of unity (exact test:    (X − γi ) divides
+       (X 720 − 1)d−1 over Z[ζm ]), and S/J ∈ Z[ζm ] where tested.
+
+   q           (m, d)                p mod m samples       |S|2 /q counts
+   49 = 72     (6, 3), (6, 4), (6, 5) 1      150,150,100 {39, 102, 4:9}; {26, 109, 3:14, 9:1}; {30, 62, 3:6, 4:1, 7:1}
+   49          (4, 3)                 3      150         {55, 60, 2:33, 4:2}
+   25 = 52     (6, 3), (6, 4)         5      150 each    {42, 98, 4:10}; {44, 86, 3:20}
+   25          (6, 5)                 5      150         {47, 82, 3:17, 4:4}
+   25          (4, 3)                 1      150         {58, 51, 2:36, 4:5}
+   9 = 32      (4, 3)                 3      100         {27, 42, 2:30, 4:1}
+   81 = 34     (4, 3); (10, 3)        3; 3   150; 120    {53, 51, 2:38, 4:8}; {31, ϕ−2            2
+                                                                                    g :27, 1:37, ϕg :23, 4:2}
+                                                                               −2
+   121 = 112   (6, 3); (10, 3)        5; 1   60 each                                         2
+                                                         {13, 43, 4:4}; {13, ϕg :13, 1:25, ϕg :9}
+   361 = 192   (10, 3)                9      80          {25, ϕ−2              2
+                                                               g :13, 1:26, ϕg :13, 4:3}
+   625 = 54    (6, 3); (6, 4)         5; 5   40; 25      {9, 30, 4:1}; {6, 17, 3:2}
+
+
+       Table 3. Order 10, d = 3: exhaustive census over prime-power fields (script
+       counts m10 pp.py; for p ̸= 3 the cubic is depressed and counts are multiplied by
+       q). Every entry equals the formula of Theorem G.
+
+                q                     #f        N0         Nϕ−2
+                                                             g
+                                                                            N1         Nϕ2g          N4
+                        4
+                81 = 3       524880    132840    103680    177120    103680     7560
+                121 = 112   1756920    442860    348480    590480    348480    26620
+                361 = 192 46915560 11761380     9357120 15681840    9357120   758100
+                961 = 312 886580160 221875680 177131520 295834240 177131520 14607200
+
+
+(explicit63.py, psi3check.py). Theorem C was checked for q ∈ {5, 13, 17, 29, 37}. Proposi-
+tion 8.1 was checked on 3000 random f for each (q, d) ∈ {13, 19, 31} × {3, 4, 5} (congr check.py).
+Theorem D was checked for q ∈ {11, 31, 41} (m10check.py).
+
+                                 14. Status, things to check, next steps
+   Proved, for every q ≡ 1 (mod m) (given standard crystalline cohomology: Mazur’s
+theorem, Poincaré duality and the Lefschetz formula): Proposition 3.4; Lemma 3.5;
+Theorem 4.2 with Theorem 4.6; Corollary 4.3; Theorem B with Corollaries 5.5 and 5.6; Theorem C
+(the split case uses Paper B, Lemma 4.2); Theorem D; Proposition 8.1; the counts N0 , N1 of
+Theorem G (Proposition 11.5).
+   Proved for p > d (given also standard étale cohomology: Weil II, Chebotarev,
+nearby cycles, purity, Bertini, and the Tate curve): Theorem 9.7 (= Theorem E) and
+Corollary 9.8; Theorem F; Theorem G in full. The condition p > d excludes only p = 3 for (4, 3),
+(10, 3) and p = 5 for (6, 5). Theorem F(i) holds for all q ≡ 1 (mod 6).
+   Computer-verified finite facts used in proofs: Lemma 9.6 (normalisers) and Lemma 10.3
+(lattices and reductions). These are exact enumerations over explicit integral matrix groups, not
+numerical evidence.
+   Conjectural: none of the stated results. Open questions are listed in Section 12.
+   For an expert to check:
+    (1) Section 4.1, facts (F1)–(F4), above all (F4): the trace of [ζ]∗ Φen on crystalline H 1 equals
+         1 + q n − #Fix(F n ◦ [ζ]). We justify it by the Lefschetz formula for the graph of F n ◦ [ζ]
+22                         DRAFT PREPARED FOR JOSH (CYBEATS INNOVATION)
+
+       in crystalline cohomology [5]; equivalently by Katz–Messing [6] applied to twisted forms
+       of X. Also the claim that X̃ is smooth over W with a lifted µm -action, and the Hodge
+       numbers of the eigenspaces (standard, char. 0).
+   (2) Lemma 9.5: the local acyclicity statement away from the collision point and the vanish-
+       ing of Φ0 at it. An alternative route is Katz’s theorem on local monodromy of middle
+       convolution [17, 3.3.6], applied to the one-parameter family f0 (x) − t.
+   (3) Proposition 11.2: that the isomorphism Λ/ϖ ∼       = Ef [5] holds as sheaves on the whole
+       parameter space (so that it is equivariant for inertia at ∆), and the Tate-curve description
+       of inertia on Ef [5] with v(qT ) = 1. Sign conventions (Kummer sheaves, Weil pairing)
+       cancel, as explained in the proof.
+   (4) Proposition 11.5: the moduli-theoretic facts about X(5) over Z[1/5, ζ5 ] (fine moduli, genus
+       0, 12 cusps defined over Z[1/5, ζ5 ], permuted by SL2 (F5 ) like the pairs ±v). These are
+       standard [4, 7]; the counts were also confirmed exhaustively (Tables 1 and 3).
+   (5) The precise statement numbers cited from [21, 19, 20, 16, 25, 10, 24, 9, 7].
+   (6) The use of the Shephard–Todd tables in Theorem 9.7: which primitive groups are gener-
+       ated by reflections of a given order.
+   (7) Novelty (see Section 2). In particular, Theorem 4.6 is a direct application of Mazur’s
+       theorem, and something close to it may well be in the literature on Jacobi-sum Hecke
+       characters and Fermat curves (Weil; Gross–Koblitz; Coleman).
+  Possible further work. The questions in Section 12, and a paper outline: Theorems A–G
+with the computer-verified lemmas as an appendix.
+
+                                           Appendix A. Scripts
+   Version-1 scripts are in paperC support/code/. The version-2 ones (monodromy and torsion)
+are in paperC support/code v2/, with logs in logs v2/. The version-3 ones (all q, order 10) are
+in code v3/, with logs in logs v3/.
+• burau.py: the Burau models of G4 , G25 , G32 over Z[ω], with orders and |tr|2 .
+• normalizer.py: Lemma 9.6.
+• lattices.py, lemma test.py: stable lattices and Lemma 10.3(a)–(c).
+• g32 classfn.py: invariant alternating form and the class function |χ4 |2 on Sp4 (F3 ).
+• g16 reduction.py: Lemma 10.3(d).
+• rank2 groups.py: G4 , G5 , G20 .
+• g2jac.py, genus2 theorem check.py: genus-2 Jacobians via Cantor’s algorithm, used to check
+  Theorem F(iii).
+• m10 e5 check.py: check of the Ef [5] statement.
+• thm1 check.py (v3 run, log thm1 allp.log): Theorem 4.2 over F81 , F361 , F625 , F49 , including
+  p ̸≡ 1 (mod m).
+• ec5.py: 5-division polynomial, the field of 5-torsion, curve arithmetic over extensions of Fq ,
+  and the Weil pairing e5 by Miller’s algorithm; test weil.py checks bilinearity and alternation.
+• rule m10.py, rule m10b.py: the rule of Theorem G (first finds the joint distribution, then
+  tests the formula).
+• counts m10 pp.py: Table 3.
+• All version-1 scripts are unchanged (for example thm1 check.py and torsor exhaustive.py).
+
+                                                 References
+ [1] P. Berthelot, A. Ogus, Notes on Crystalline Cohomology, Princeton Univ. Press, 1978.
+ [2] I. I. Bouw, The p-rank of ramified covers of curves, Compositio Math. 126 (2001) 295–322.
+ [3] W. Castryck, H. Hubrechts, The distribution of the number of points modulo an integer on elliptic curves over
+     finite fields, Ramanujan J. 30 (2013) 223–242.
+                             CHARACTER SUMS OF FINITE MONODROMY TYPE                                            23
+
+ [4] P. Deligne, M. Rapoport, Les schémas de modules de courbes elliptiques, in Modular Functions of One Variable
+     II, Lecture Notes in Math. 349, Springer, 1973, 143–316.
+ [5] H. Gillet, W. Messing, Cycle classes and Riemann–Roch for crystalline cohomology, Duke Math. J. 55 (1987)
+     501–538.
+ [6] N. M. Katz, W. Messing, Some consequences of the Riemann hypothesis for varieties over finite fields, Invent.
+     Math. 23 (1974) 73–77.
+ [7] N. M. Katz, B. Mazur, Arithmetic Moduli of Elliptic Curves, Annals of Math. Studies 108, Princeton, 1985.
+ [8] B. Mazur, Frobenius and the Hodge filtration, Bull. Amer. Math. Soc. 78 (1972) 653–667.
+ [9] J. H. Silverman, Advanced Topics in the Arithmetic of Elliptic Curves, GTM 151, Springer, 1994.
+[10] B. C. Berndt, R. J. Evans, K. S. Williams, Gauss and Jacobi Sums, Wiley, 1998.
+[11] F. Beukers, G. Heckman, Monodromy for the hypergeometric function n Fn−1 , Invent. Math. 95 (1989) 325–354.
+[12] H. F. Blichfeldt, Finite Collineation Groups, University of Chicago Press, 1917.
+[13] P. Cohen, J. Wolfart, Algebraic Appell–Lauricella functions, Analysis 12 (1992) 359–376.
+[14] H. S. M. Coxeter, Factor groups of the braid group, Proc. Fourth Canad. Math. Congress (Banff, 1957), Univ.
+     of Toronto Press, 1959, 95–122.
+[15] C. Davis, T. Occhipinti, Explicit points on y 2 + xy − td y = x3 and related character sums, arXiv:1409.7519.
+[16] J.-P. Jouanolou, Théorèmes de Bertini et applications, Progress in Math. 42, Birkhäuser, 1983.
+[17] N. M. Katz, Rigid Local Systems, Annals of Math. Studies 139, Princeton, 1996.
+[18] G. I. Lehrer, D. E. Taylor, Unitary Reflection Groups, Austral. Math. Soc. Lecture Series 20, Cambridge, 2009.
+[19] A. Grothendieck et al., Revêtements étales et groupe fondamental (SGA 1), Lecture Notes in Math. 224,
+     Springer, 1971.
+[20] P. Deligne, N. Katz (eds.), Groupes de monodromie en géométrie algébrique (SGA 7 II), Lecture Notes in
+     Math. 340, Springer, 1973.
+[21] P. Deligne, La conjecture de Weil II, Publ. Math. IHÉS 52 (1980) 137–252.
+[22] P. Deligne, G. D. Mostow, Monodromy of hypergeometric functions and non-lattice integral monodromy, Publ.
+     Math. IHÉS 63 (1986) 5–89.
+[23] L. Funar, T. Kohno, On Burau’s representations at roots of unity, Geom. Dedicata 169 (2014) 145–163;
+     arXiv:0907.0568.
+[24] K. Ireland, M. Rosen, A Classical Introduction to Modern Number Theory, 2nd ed., Springer, 1990.
+[25] N. M. Katz, Exponential Sums and Differential Equations, Annals of Math. Studies 124, Princeton, 1990.
+[26] N. M. Katz, P. H. Tiep, Monodromy groups of certain Kloosterman and hypergeometric sheaves, Geom. Funct.
+     Anal. 31 (2021) 562–662.
+[27] C. T. McMullen, Braid groups and Hodge theory, Math. Ann. 355 (2013) 893–946.
+[28] M. Rosen, Number Theory in Function Fields, GTM 210, Springer, 2002.
+[29] T. Sasaki, On the finiteness of the monodromy group of the system of hypergeometric differential equations
+     (FD ), J. Fac. Sci. Univ. Tokyo 24 (1977) 565–573.
+[30] W. M. Schmidt, Equations over Finite Fields: An Elementary Approach, 2nd ed., Kendrick Press, 2004.
+[31] G. C. Shephard, J. A. Todd, Finite unitary reflection groups, Canad. J. Math. 6 (1954) 274–304.
+[32] T. N. Venkataramana, Image of the Burau representation at d-th roots of unity, Ann. of Math. 179 (2014)
+     1041–1083.
+[33] A. Weil, On some exponential sums, Proc. Nat. Acad. Sci. U.S.A. 34 (1948) 204–207.
+

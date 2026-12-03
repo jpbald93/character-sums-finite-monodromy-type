@@ -1,0 +1,1 @@
+ok: deep-seek-v4-pro -> reviews/BLIND_raw.lean (1038 chars, 39s) usage={'completion_tokens': 7407, 'prompt_tokens': 710, 'total_tokens': 8117, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 6934, 'rejected_prediction_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cached_tokens': 0}}

@@ -1,0 +1,197 @@
+You are refereeing, for the first time, four sections of a mathematics paper that were rewritten after
+an earlier review. Report only real mathematical problems (false statements, gaps, unjustified steps,
+wrong constants). Give a table | # | location | severity | problem | why | fix |, then a verdict.
+
+SECTIONS
+========
+### 1.2 What is formalised
+
+The Lean 4 development accompanying the paper (`PaperCS/`, Mathlib `0df444a360`, Lean 4.33.1) checks:
+
+1. The definition of the character sum $S(f)$ and of condition (C), and the classification of Lemma 2.6:
+for $d \ge 3$, (C) holds exactly for the five pairs, proved in full, not by enumeration of a finite
+range — the three counterexample families ($m$ odd, $4 \mid m$, $m \equiv 2 \bmod 4$) are handled by
+explicit units.
+2. The Jacobi-sum arithmetic: $J(\chi,\chi)J(\chi^{-1},\chi^{-1}) = q$ for nontrivial $\chi$ with
+$\chi^2 \ne 1$; $g(\chi)^3 = \chi(-1)qJ(\chi,\chi)$ for $\chi$ of order 3; and the congruence
+$J(\chi,\psi) = -1 + z(\mu-1)^2$ with $z \in \mathbb{Z}[\mu]$, for characters of order dividing $n$,
+$n > 2$, $n \mid q-1$, and $\mu$ a primitive $n$-th root. These are the identities behind Proposition
+2.4 and Lemma 2.5; the Lean proofs are the Mathlib proofs of the corresponding general statements,
+restated at the paper's level.
+3. The value-set arithmetic of §4.1 and §4.4: for an Eisenstein integer $z = a+b\omega$ with norm
+$a^2-ab+b^2 \le 4$, the norm lies in $\{0,1,3,4\}$; the Löschian numbers up to 9 are $\{0,1,3,4,7,9\}$.
+4. The counting identities of Theorems B and C: $N_1 + 4N_4 = q(q-1)^2$ and
+$N_1 + 2N_2 + 4N_4 = q(q-1)^2$, as identities between the closed forms, together with the total
+$q^2(q-1)$.
+
+No numbered theorem of the paper is formalised in full. In particular the $L$-function, the Frobenius
+eigenvalues, the crystalline and étale cohomology, the monodromy groups and the moduli of elliptic curves
+are not available in the pinned Mathlib, and none of Theorems A–G appears in Lean as stated.
+
+**Lemma 4.1.** $\det(f)/J^2 = \psi(2)\bar\psi(D)$.
+
+*Proof.* By Proposition 2.4 with $d = 3$ and $\mathrm{Res}(f,f') = -D$,
+$\det(f) = \varphi(D)\chi(-D)g(\chi)^3/g(\varphi)$. With $J = g(\chi)^2/g(\psi)$ this gives
+$\det(f)/J^2 = \varphi(D)\chi(-D)g(\psi)^2/(g(\chi)g(\varphi))$. The Hasse–Davenport product formula for
+$m = 2$ reads $g(\chi)g(\chi\varphi) = \bar\chi(4)g(\chi^2)g(\varphi)$. Here $\chi\varphi = \bar\psi$ and
+$g(\psi)g(\bar\psi) = q$, so $g(\psi)^2/(g(\chi)g(\varphi)) = \chi(4)q/g(\varphi)^2 = \chi(4)\varphi(-1)$.
+Since $\varphi\chi = \chi^4 = \bar\psi$, $\varphi(-1) = \chi(-1)$ and $\chi(4) = \psi(2)$, we get
+$\varphi(D)\chi(-D)\chi(4)\varphi(-1) = \bar\psi(-D)\psi(2) = \psi(2)\bar\psi(D)$. $\square$
+
+**Lemma 4.2** (value set). $\beta(f) \in \{0\} \cup \mu_6 \cup 2\mu_6$, and $\gamma_1,\gamma_2 \in \mu_{12}$.
+
+*Proof.* By Corollary 3.4, $\beta \in \mathbb{Z}[\omega]$ and $N(\beta) \le 4$, so
+$N(\beta) \in \{0,1,3,4\}$. Suppose $N(\beta) = 3$ and put $u = \gamma_2/\gamma_1$. Then $|1+u|^2 = 3$, so
+$u = e^{\pm i\pi/3}$, and $(\gamma_1e^{\pm i\pi/6})^2 = \gamma_1^2u = \gamma_1\gamma_2 \in \mu_3$ by Lemma
+4.1. Hence $\gamma_1e^{\pm i\pi/6} \in \mu_6$ and $\beta = -\gamma_1(1+u) = -\sqrt3\gamma_1e^{\pm i\pi/6}
+\in \sqrt3\mu_6$. This is impossible, because $\sqrt3 \notin \mathbb{Q}(\omega) = \mathbb{Q}(\sqrt{-3})$.
+For the second claim: if $N(\beta) = 4$ then $\gamma_1 = \gamma_2 = -\beta/2 \in \mu_6$; if $N(\beta) = 1$
+then $u = \omega^{\pm1}$ and $\gamma_1 = -\beta/(1+u) \in \mu_6$; if $\beta = 0$ then
+$\gamma_1^2 = -\gamma_1\gamma_2 \in -\mu_3$. $\square$
+
+**Lemma 4.3** (congruence mod $1-\omega$). For every $d$ covered by Theorem A with $m = 6$,
+$\beta(f) \equiv -\varphi(-1)\sum_x \varphi(f(x)) \pmod{1-\omega}$. For $d = 3$ this reads
+$\beta(f) \equiv \varphi(-1)a_f$.
+
+*Proof.* Every element of $\mu_3$ is $\equiv 1$ modulo $1-\omega$, so
+$\chi(y) = \varphi(y)\bar\psi(y) \equiv \varphi(y)$. Hence $S(f) \equiv \sum_x \varphi(f(x))$ and
+$J \equiv J(\varphi,\varphi) = -\varphi(-1)$. $\square$
+
+**Lemma 4.4** (congruence mod 2). For every $d$ covered by Theorem A with $m = 6$,
+$\beta(f) \equiv \psi(2)\sum_x \bar\psi(f(x)) \pmod 2$. For $d = 3$,
+$\beta(f) \equiv \psi(2) + \bar\psi(D) \pmod 2$.
+
+*Proof.* Modulo 2 we have $-1 \equiv 1$, so $\chi(y) = \varphi(y)\bar\psi(y) \equiv \bar\psi(y)$. Hence
+$S \equiv T := \sum_x \bar\psi(f(x))$ and $J \equiv J'$. The involution $x \mapsto 1-x$ of
+$\mathbb{F}_q$ has the single fixed point $1/2$, so $J' \equiv \bar\psi(1/4) = \bar\psi(2) \pmod 2$; in
+particular $J'$ is a unit mod 2 and $\beta \equiv T/J' \equiv \psi(2)T$.
+
+For $d = 3$ compute $T$. Let $L(T') = \sum_h \Psi'(h)T'^{\deg h}$ be as in §2.1 for $\bar\psi$; as
+before it is a polynomial $1 + A_1T' + A_2T'^2$, with $A_1 = T$. Because $\bar\psi(c^3) = 1$, $\Psi'$ is
+invariant under scaling by constants, so $1 + A_1 + A_2 = (1/(q-1))\sum_{0 \ne b \in B}
+\bar\psi(N_Bb) = 0$. For $A_2$ the computation in the proof of Proposition 2.4 gives
+$\sum_{\ell(b)=c} \Psi'_B = A_2$ for all $c \ne 0$ and $\sum_{\ell(b)=0} \Psi'_B = -(q-1)A_2$, hence
+$G_B = -qA_2$. As before $G_B = \bar\psi(-D)(-1)^{3+r}g(\bar\psi)^3 = \bar\psi(D)(-1)^{3+r}qJ'$, using
+$g(\bar\psi)^3 = qJ'$. With Lemma 2.3, $A_2 = -\varphi(D)\bar\psi(D)J'$ and
+$T = -1 - A_2 = -1 + \varphi(D)\bar\psi(D)J'$. Therefore
+$\beta \equiv \psi(2)T \equiv \psi(2) + \bar\psi(D) \pmod 2$, since $\psi(2)J' \equiv 1$ and signs are
+invisible mod 2. $\square$
+
+**Proof of Theorem B.** By Lemma 4.2, $\beta \in \{0\} \cup \mu_6 \cup 2\mu_6$. None of the nonzero
+values is divisible by $1-\omega$, and $\beta$ is divisible by 2 iff $\beta \in \{0\} \cup 2\mu_6$. In
+$\mathbb{Z}[\omega]/2 \cong \mathbb{F}_4$ the sum of two cube roots of unity is 0 if they are equal, and
+the third cube root of unity otherwise.
+
+By Lemma 4.3, $\beta = 0$ iff $3 \mid a_f$. By Lemma 4.4, $\beta \in \{0\} \cup 2\mu_6$ iff
+$\psi(2) = \bar\psi(D)$, i.e. iff $\psi(2D) = 1$, i.e. iff $2D$ is a cube. In particular $3 \mid a_f$
+implies that $2D$ is a cube.
+
+Now let $3 \nmid a_f$. If $2D$ is a cube, then $\beta \in 2\mu_6$, so $|\gamma_1+\gamma_2| = 2$,
+$\gamma_1 = \gamma_2 =: \gamma$, and $\gamma^2 = \psi(2)\bar\psi(D) = \psi(2)^2$ (Lemma 4.1), so
+$\gamma = \pm\psi(2)$ and $\beta = -2\gamma$. Modulo $1-\omega$, $\beta \equiv \gamma \equiv \pm1$, and
+Lemma 4.3 fixes the sign: $\beta = -2\varepsilon\psi(2)$. If $2D$ is not a cube, then
+$\beta = \varepsilon'w$ with $\varepsilon' = \pm1$, $w \in \mu_3$; Lemma 4.4 gives $w$ and Lemma 4.3
+gives $\varepsilon' = \varepsilon$. $\square$
+
+**Corollary 4.5** (3-isogenies). $|S(f)|^2/q$ is the number of roots in $\mathbb{F}_q$ of the 3-division
+polynomial $\psi_3$ of $E_f$, i.e. the number of $\mathbb{F}_q$-rational subgroups of order 3.
+
+*Proof.* Translate $x$ so that $E_f : y^2 = x^3+Ax+B$; then $D = -4A^3-27B^2$, $\Delta_E = 16D$ and
+$\psi_3 = 3x^4+6Ax^2+12Bx-A^2$. Its four roots are the $x$-coordinates of the four subgroups of order 3
+(lines of $E[3] \cong \mathbb{F}_3^2$). Let $g$ be Frobenius on $E[3]$; then $\det g = q \equiv 1$ and
+$\mathrm{tr}\,g \equiv a_f \pmod 3$. If $\mathrm{tr}\,g = 0$ then $g^2 = -1 = 2$, and $X^2-2$ has no root
+in $\mathbb{F}_3$, so $g$ has no eigenline over $\mathbb{F}_3$ and there are 0 rational roots. If $t = \mathrm{tr}\,g \ne 0$ then
+$X^2-tX+1 = (X+t)^2$ over $\mathbb{F}_3$, so $g = -t(1+N)$ with $N$ nilpotent. If $N = 0$ all four lines
+are fixed; otherwise exactly one is. Finally $g$ fixes all three partitions of the four lines into pairs
+iff its image in $\mathrm{PGL}_2(\mathbb{F}_3) \cong S_4$ lies in the Klein group. Since
+$g \in \mathrm{SL}_2(\mathbb{F}_3)$, this means $g \in Q_8 = \{\pm1\} \cup \{g : \mathrm{tr}\,g = 0\}$.
+The partitions correspond to the roots $\theta = x_1x_2+x_3x_4$ of the resolvent cubic of $\psi_3/3$,
+which is $\theta^3-2A\theta^2+(4/3)A^2\theta-(8/3)A^3-16B^2$; the substitution $\theta = z+2A/3$ turns
+it into $z^3 = -(16/27)(4A^3+27B^2) = -16D/27$, which has three distinct roots. So the partitions are
+all rational iff $-16D/27$ is a cube iff $2D$ is a cube. Comparing with Theorem B: 0 roots iff
+$3 \mid a_f$; 4 roots iff $3 \nmid a_f$ and $2D$ is a cube; 1 root otherwise. $\square$
+
+**Corollary 4.6** (exact counts). Among the $q^2(q-1)$ monic squarefree cubics, $|S(f)|^2/q$ takes the
+values $0,1,4$ exactly $q(q^2-1)/4$, $2q^2(q-1)/3$ and $q(q-1)(q-3)/12$ times.
+
+*Proof.* (a) Discriminants are equidistributed among cube classes. Translating $x$ shows
+$\sum_f \psi(D(f)) = q\sum_{A,B}\psi(-4A^3-27B^2)$. Write $\#\{A : A^3 = u\} = 1+\psi(u)+\bar\psi(u)$
+for $u \ne 0$. The inner sum over $A$ becomes three sums over $u$. The first vanishes. In the second and
+third, for $B \ne 0$ substitute $u = -27B^2w/4$. The second then becomes
+$\psi(B)\bar\psi(4)J(\psi,\psi)$, which sums to 0 over $B \ne 0$, and its $B = 0$ term is
+$\psi(4)\sum_u \bar\psi(u) = 0$. The third becomes $\psi(4)J(\bar\psi,\psi) = -\psi(4)$ for each
+$B \ne 0$, cancelled by its $B = 0$ term $\psi(4)(q-1)$. So $\sum_f \psi(D) = 0$, likewise
+$\sum_f \bar\psi(D) = 0$. Hence exactly $(q^3-q^2)/3$ squarefree $f$ have $2D$ a cube, and by Theorem B
+$N_1 = 2q^2(q-1)/3$.
+
+(b) Second moment. For $x \ne y$ the pair $(f(x),f(y))$ is equidistributed over $\mathbb{F}_q^2$ as $f$
+runs over monic cubics, so $\sum_{\text{all } f}|S(f)|^2 = q^3(q-1)$. The non-squarefree
+$f = (x-r)^2(x-s)$, $r \ne s$, contribute $q(q-1)\cdot q$, because each sum is a Jacobi sum of absolute
+value $\sqrt{q}$; the cubes $(x-r)^3$ contribute 0. Hence $N_1+4N_4 = q(q-1)^2$, which gives $N_4$, and
+then $N_0$. $\square$
+
+**Remark 4.7.** Section 6 explains Corollary 4.5 conceptually: reduced modulo $1-\omega$, the
+$\chi$-part of the cohomology of $y^6 = f(x)$ is $E_f[3]$, and the monodromy group
+$\mathrm{G4} \cong \mathrm{SL}_2(\mathbb{F}_3)$ (or $\mathrm{G5}$) acts on it through this reduction. The limiting
+frequencies $1/4, 2/3, 1/12$ are the Haar frequencies of $|\mathrm{tr}|^2$ on G4.
+
+### 4.2 Quartic characters of cubics
+
+Now $m = 4$, $d = 3$ and $q \equiv 1 \pmod 4$. Then $\beta \in \mathbb{Z}[i]$ and
+$N(\beta) \in \{0,1,2,4\}$. Let $r_1 \in \{0,1,3\}$ be the number of roots of $f$ in $\mathbb{F}_q$.
+
+**Proof of Theorem C.** *Modulo $1+i$.* All fourth roots of unity are $\equiv 1$, so $S \equiv q-r_1$ and
+$J \equiv q-2 \equiv 1$, hence $\beta \equiv 1+r_1 \pmod{1+i}$. Thus $N(\beta)$ is odd iff $r_1 = 0$,
+and then $N(\beta) = 1$. This proves Paper B's key lemma, for every $q \equiv 1 \pmod 4$.
+
+*One root.* As in Lemma 4.1 one finds $\det(f)/J^2 = \varphi(D)\chi(D) = \bar\chi(D)$, using
+$g(\chi)g(\bar\chi) = \chi(-1)q$ and $g(\varphi)^2 = q$. If $N(\beta) = 4$ then
+$\gamma_1 = \gamma_2 \in \frac12\mathbb{Z}[i] \cap \mu_\infty = \mu_4$, so $\bar\chi(D) = \gamma_1^2 =
+\pm1$ and $\varphi(D) = 1$. But $r = 2$, so $\varphi(D) = -1$ by Lemma 2.3. Hence
+$N(\beta) \in \{0,2\}$. Modulo 2, $\chi(y) \equiv 1$ if $\varphi(y) = 1$ and $\equiv i$ if
+$\varphi(y) = -1$. So $S \equiv n_+ + in_-$ with $n_\pm = \#\{x : \varphi(f(x)) = \pm1\}$. Here
+$n_+ + n_- = q-1$ is even, so $S \equiv n_+(1+i)$. Also $J \equiv \chi(1/4) = \varphi(2) \equiv 1$ by the
+involution $x \mapsto 1-x$. Hence $N(\beta) = 2$ iff $n_+$ is odd. Since $\#E_f(\mathbb{F}_q) = 2+2n_+$,
+this happens iff $4 \mid \#E_f(\mathbb{F}_q)$.
+
+*Three roots.* Put $x = r_1 + (r_2-r_1)t$ and $\lambda = (r_3-r_1)/(r_2-r_1)$. By Paper B, Lemma 4.2
+(valid for all $q \equiv 1 \bmod 4$), $S(f) = \chi((r_2-r_1)^3)J\sum_{u^2=\lambda}\varphi(1-u)$. So
+$N(\beta) \in \{0,4\}$, and $N(\beta) = 4$ iff $\lambda$ is a square and
+$\varphi(1-u) = \varphi(1+u)$, i.e. iff $\lambda$ and $1-\lambda$ are squares. Since
+$(r_1-r_2)(r_1-r_3) = (r_2-r_1)^2\lambda$, $(r_2-r_1)(r_2-r_3) = (r_2-r_1)^2(1-\lambda)$, and $-1$ is a
+square, this is the stated condition. (The split case can also be done without Paper B: after scaling to
+roots $0,1,\lambda$, pair $x \ne 0$ with $\lambda/x$ and put $t = x+\lambda/x$; the summand is
+$\varphi(x)\chi(t-1-\lambda)$. For nonsquare $\lambda$ the pairs cancel; for $\lambda = u^2$ the sum of
+the weights $\varphi(x)$ over each $t$-fibre is $\varphi(t+2u)+\varphi(t-2u)$, and the two Jacobi sums
+give the criterion $\varphi(\lambda) = \varphi(1-\lambda) = 1$.)
+
+*Counts.* $N_1$ is the number of monic irreducible cubics, $(q^3-q)/3$. There are $(q-5)/4$ values
+$\lambda \ne 0,1$ with $\lambda$ and $1-\lambda$ both squares, hence $q(q-1)(q-5)/4$ ordered triples of
+roots qualify and $N_4 = q(q-1)(q-5)/24$. The second-moment identity of Corollary 4.6(b) holds verbatim
+and gives $N_1+2N_2+4N_4 = q(q-1)^2$, hence $N_2 = q(q-1)^2/4$ and $N_0 = q(q-1)(3q+1)/8$. $\square$
+
+### 7.4 The counts in characteristic 3
+
+For $p = 3$, Theorem D holds, so the values 0 and 1 keep their classes, but the pointwise identification
+with $E_f[5]$ is not proved by the argument of §7.2 (Theorem 5.7 does not apply when $p = d$); nothing
+here shows that it is false. The counts nevertheless follow from what is
+proved.
+
+**Proposition 7.6.** Let $q \equiv 1 \pmod{10}$, $p = 3$. Then $N_0 = q(q^2-1)/4$, $N_1 = q(q^2-1)/3$,
+$N_{\varphi_g^{-2}} = N_{\varphi_g^2} = q(q-1)^2/5$ and $N_4 = q(q-1)(q-11)/60$.
+
+*Proof.* The squarefree second moment $\sum_{\text{sqfree}}|S|^2/q = q(q-1)^2$ is rational: it is the
+second-moment computation of Corollary 4.6(b), applied to the decic character, where $\chi,\chi^2,\chi^3$
+are all nontrivial. Conjugating that rational total (equivalently, applying the nontrivial automorphism
+of $\mathbb{Q}(\sqrt5)$ term by term) shows that the multiplicities of $\varphi_g^2$ and $\varphi_g^{-2}$
+are equal; call them $n$. For the classes with values $0$ and $1$, Theorem D *identifies* the classes and
+Lemma 7.4 with the trace-$0$ and trace-$\pm1$ rows of Proposition 7.5 *counts* them — both are valid at
+$p = 3$ — giving $N_0 = q(q^2-1)/4$ and $N_1 = q(q^2-1)/3$. Then
+
+$$
+2n + N_4 = \frac{q(q-1)(5q-7)}{12}, \qquad 3n + N_1 + 4N_4 = q(q-1)^2,
+$$
+
+the first from the total $q^2(q-1)$, the second from the second moment and
+$\varphi_g^2+\varphi_g^{-2} = 3$. Solving gives $n = q(q-1)^2/5$ and $N_4 = q(q-1)(q-11)/60$. $\square$
+
