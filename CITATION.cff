@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: "Character sums of finite monodromy type: sextic characters of cubic, quartic and quintic polynomials"
+message: "If you use this work, please cite it as below."
+type: software
+authors:
+  - family-names: Bald
+    given-names: Josh
+    email: jpbald93@gmail.com
+    affiliation: "Independent researcher, Ontario, Canada"
+    orcid: "https://orcid.org/0009-0002-1317-6489"
+repository-code: "https://github.com/jpbald93/character-sums-finite-monodromy-type"
+version: "1.0.0"
+license: CC-BY-4.0
+date-released: "2026-12-03"
