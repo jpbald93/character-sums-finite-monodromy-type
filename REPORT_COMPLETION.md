@@ -1,4 +1,4 @@
-# PaperC Lean development — completion receipt (2026-12-03)
+# PaperC Lean development — completion receipt (2026-12-03; unchanged in v1.1.0)
 
 Machine: jack `jackagent@100.72.132.55`, tree `~/paperCS` (package `PaperCS`, Lean 4.33.1,
 Mathlib `0df444a360` at `~/paperN/.lake/packages/mathlib`).
@@ -8,8 +8,9 @@ Result: the arithmetic core listed in §8 of the paper, in Lean 4 with Mathlib, 
 
 - `lake build`: `Build completed successfully (8711 jobs).` (also on john, same toolchain and pin)
 - `lake env lean checks/Axioms.lean`: all fifteen declarations on `[propext, Classical.choice, Quot.sound]`.
-- modules: four files under `PaperCS/` plus the root `PaperCS.lean`, 297 lines, 4 definitions,
-  15 public theorems and lemmas, six private helper lemmas.
+- modules: four files under `PaperCS/` plus the root `PaperCS.lean`, 297 lines, 4 definitions and
+  24 lemmas and theorems (28 top-level declarations, none private); the fifteen listed below are the
+  axiom-checked ones.
 
 ## sha256 of the tree at the pin `203fa75`
 

@@ -8,7 +8,7 @@
 | `lake build` | `Build completed successfully (8711 jobs).` |
 | `#print axioms` on all 15 declarations | `[propext, Classical.choice, Quot.sound]` only |
 | modules | 4 files under `PaperCS/` plus the root `PaperCS.lean`, 297 lines |
-| definitions / theorems | 4 / 15 (plus six private helper lemmas) |
+| definitions / lemmas and theorems | 4 / 24 (28 top-level declarations, none private; 15 axiom-checked by `gate.sh`) |
 | forbidden constructs | none (`sorry`, `admit`, `native_decide`) |
 | Lean tree pin | commit `203fa75` of this repository (the first commit) |
 

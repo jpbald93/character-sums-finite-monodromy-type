@@ -1,11 +1,12 @@
 # Paper C — verification record
 
 Paper: *Character sums of finite monodromy type: sextic characters of cubic, quartic and quintic
-polynomials*, final version 2026-12-03.
+polynomials*, final version 2026-12-04 (2026-12-03, revised for the Katz–Tiep priority correction of
+Gate 8).
 Lean pin: `203fa75` (Lean 4.33.1, Mathlib `0df444a360`).
-PDF: `paperc.pdf`, 23 pages, sha256 `aca2e9e9de91d5875fb4941de8117083bcca262cebbc85a8edcb7a11e63cd81a` (rebuilt
-2026-12-03 for the layer-9/10 sentence of §8.3; the earlier build `8b60ce97…` differed only in that
-sentence).
+PDF: `paperc.pdf`, 24 pages, sha256 `3657cfb4918191978bd0c5b6fef139e5e1a4698b38b79afb1c1505c798913dd4` (rebuilt
+2026-12-04 for Gate 8 and again for the §8.2 declaration-count correction of Gate 9; the earlier
+2026-12-04 build was `7589aee8…`, and the 2026-12-03 builds `aca2e9e9…`, 23 pp, and `8b60ce97…`).
 
 Every gate below records what was run, where, and the observed output. Nothing is claimed that was not
 run on this machine or on jack/john as stated.
@@ -18,10 +19,12 @@ Artifact `SCOUT.md` (protocol `AFM/NOVELTY_SCOUT_PROTOCOL.md`, skill `afm-novelt
 checks: 21 arXiv metadata queries, 8 zbMATH Open queries (reviews read where present), 6 hexagonmath.org
 searches, GitHub `language:Lean` code search, Mathlib at the pin.
 
-Verdict **GO**, with three framing constraints: the five-pair list is `EXISTS-FULL` (Coxeter 1957,
+Verdict **GO**, with four framing constraints: the five-pair list is `EXISTS-FULL` (Coxeter 1957,
 Funar–Kohno 2014); the complex monodromy groups are classical (Shephard–Todd, Sasaki, Cohen–Wolfart,
 Beukers–Heckman, Deligne–Mostow); the X(5) class-count method is `EXISTS-PARTIAL` (Castryck–Hubrechts
-lineage). Theorem A is `EXISTS-PARTIAL` — new as a uniform statement, classical in mechanism. No Lean
+lineage); and the quartic and quintic geometric monodromy groups are `EXISTS-FULL` — Katz–Tiep 2025,
+Theorem 7.2, added by the Gate 8 re-check of 2026-12-04, which also narrowed the paper's monodromy claim
+to the three cubic cases at $p > 3$. Theorem A is `EXISTS-PARTIAL` — new as a uniform statement, classical in mechanism. No Lean
 file existed before the gate (`GATE.md`, `formalization_started_at` after `prior_art_checked_at`).
 
 ## Gate 1 — three-model review of the working notes
@@ -43,11 +46,11 @@ $ python3 .claude/skills/afm-paper-format/scripts/check_paper_format.py AFM/Pape
       --pdf AFM/PaperCS/paperc.pdf
 ok   title block: final
 ok   no version token
-ok   abstract 262 words
+ok   abstract 297 words
 ok   11 numbered sections, numbering contiguous
-ok   31 references
+ok   32 references
 ok   AI statement: canonical sentences present in order
-ok   pdf 23 pages
+ok   pdf 24 pages
 WARN title does not say what kind of result it is ("... in Lean 4" / "A formal proof of ...")
 0 failure(s), 1 warning(s)
 ```
@@ -57,7 +60,7 @@ and a title claiming a Lean formalisation of the theorems would misrepresent the
 twice with `-halt-on-error`: exit 0, 0 `Missing character`, 0 `Undefined control sequence`, 0 `LaTeX
 Error`. Page 1 and page 8 were rendered (`pdftoppm -r 80`) and inspected.
 
-One deviation from the 8–18 page target: 23 pages. The paper is dense with numbered statements and
+One deviation from the 8–18 page target: 24 pages. The paper is dense with numbered statements and
 proofs; no material was cut beyond the working notes' status section and two census tables.
 
 ## Gate 3 — Lean
@@ -75,8 +78,8 @@ john$  cd ~/paperCS && lake build          # clean copy, Mathlib path repointed 
 ```
 
 Tree: `PaperCS.lean` (4 lines), `PaperCS/Defs.lean` 26, `PaperCS/List.lean` 146,
-`PaperCS/Jacobi.lean` 44, `PaperCS/Norms.lean` 77 — 297 lines, 3 definitions and 12 theorems
-(15 declarations). `grep -rn "sorry\|admit\|native_decide\|axiom " PaperCS/` → 0.
+`PaperCS/Jacobi.lean` 44, `PaperCS/Norms.lean` 77 — 297 lines, 4 definitions and 24 lemmas and
+theorems, fifteen of them axiom-checked below. `grep -rn "sorry\|admit\|native_decide\|axiom " PaperCS/` → 0.
 
 Axioms (`lake env lean checks/Axioms.lean`), all fifteen declarations, on both machines:
 
@@ -265,3 +268,60 @@ cohomological inputs are used as standard results, not checked. The finite-group
 enumerations whose scripts are in the support archive but were not re-run here. The large censuses are not
 re-run. The pointwise rule of Theorem G is tested on 340 samples, not proved for every f. Layer 13 covers
 only the formalisable arithmetic core, not Theorems A–G.
+
+## Gate 8 — literature re-check: Katz–Tiep 2025 (2026-12-04)
+
+Trigger: Josh's message of 2026-12-04 citing Katz–Tiep, J. Algebra 684 (2025). The 2026-12-03 scout had
+recorded only the Katz–Tiep book (check 18) and had not seen this paper.
+
+What was run: the published PDF (`web.math.princeton.edu/~nmk/kt34_pub.pdf`, 36 pp, the Elsevier
+typeset article) was downloaded and read; the theorem numbers and statements below are from that PDF.
+
+| check | result |
+|---|---|
+| the five pairs | their Theorem 5.2 lists exactly (4,3), (6,3), (6,4), (6,5), (10,3), with $p \nmid m$ — the same list |
+| quartic and quintic groups | their Theorem 7.2: ST32 = C₃ × Sp₄(3) for (6,5); (E₃⋊Q₈)·3, order 648, for (6,4) — the groups called G32 and G25 here |
+| cubic cases | (4,3) and (10,3) at $p = 3$: ST8 and ST16; (6,3) and (10,3) otherwise partial (Q₈ normal, |G| ≤ 240 for (10,3)) |
+| overlap | agrees with Theorem 5.7 and Corollary 5.8 wherever both determine the group |
+| completeness | with [Katz–Tiep 2025], the five groups are determined for every $p \nmid m$: their theorem covers $p = 3$ for (4,3) and (10,3) and all $p$ for (6,4), (6,5); Theorem 5.7 covers the cubic cases for $p > 3$ |
+
+The paper was edited to cite it and to state the priority split: the abstract, §1.1, §5 (Remark 5.10), §9
+and §10. No computation in the paper changed; the lean tree, the censuses and the counts are untouched.
+
+## Gate 9 — declaration-count correction and the v1.1.0 rebuild (2026-12-04)
+
+Trigger: releasing v1.1.0. The repository README had flagged since v1.0.0 that §8.2 counts "15
+declarations (3 definitions and 12 theorems)" while the tree holds more. The tree was counted directly at
+the pin, on the checkout that is in the repository:
+
+```
+$ grep -rEc "^(private )?(def|theorem|lemma) " PaperCS/*.lean PaperCS.lean
+PaperCS/Defs.lean:2  PaperCS/Jacobi.lean:3  PaperCS/List.lean:12  PaperCS/Norms.lean:10  PaperCS.lean:0
+$ grep -rn "private" PaperCS/                      # no output: no private declarations
+```
+
+So there are 4 definitions (`charSum`, `condC`, `goodPairs`, `enorm`) and 24 lemmas and theorems, 28
+top-level declarations in all. Fifteen of them are the ones `checks/Axioms.lean` axiom-checks
+individually and §8.2 quotes. §8.2, `README.md`, `PIN.md` and `REPORT_COMPLETION.md` now say this; no
+Lean file, statement, proof or axiom print changed (the tree is still `203fa75`).
+
+Rebuild and re-check:
+
+```
+$ python3 build_paperc.py && xelatex -halt-on-error paperc.tex (twice)
+$ pdfinfo paperc.pdf | grep Pages        -> Pages: 24
+$ grep -c "Missing character\|Undefined control sequence\|LaTeX Error" paperc.log   -> 0
+$ python3 .claude/skills/afm-paper-format/scripts/check_paper_format.py AFM/PaperCS/PAPER.md --pdf AFM/PaperCS/paperc.pdf
+ok   title block: final
+ok   no version token
+ok   abstract 297 words
+ok   11 numbered sections, numbering contiguous
+ok   32 references
+ok   AI statement: canonical sentences present in order
+ok   pdf 24 pages
+WARN title does not say what kind of result it is ("... in Lean 4" / "A formal proof of ...")
+0 failure(s), 1 warning(s)
+```
+
+The warning stays accepted for the reason given under Gate 2. New PDF sha256
+`3657cfb4918191978bd0c5b6fef139e5e1a4698b38b79afb1c1505c798913dd4`.

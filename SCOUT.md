@@ -155,11 +155,35 @@ Theorems B, D, F, G, and none identifies the characteristic-p monodromy groups.
 **May claim.** A uniform criterion (C) under which every Frobenius eigenvalue of the degree-(d−1)
 L-function is J(χ,χ) times a root of unity, for every q ≡ 1 (mod m), with an elementary proof for
 p ≡ 1 (mod m) and a crystalline one in general; the five-case list as the exact scope (crediting
-Coxeter); the characteristic-p monodromy groups with an argument that avoids specialisation; the
+Coxeter); the cubic monodromy groups at p > 3, completing [Katz–Tiep 2025], with an argument that avoids specialisation; the
 identities |S(f)|²/q = 3-division/3-torsion invariants; the order-10 Weil-pairing rule; the exact
 counts. Novelty language: “to our knowledge these identities are new; the group-theoretic inputs
 are classical.”
 
 **May not claim.** First proof of the (m,d) list; first identification of the complex monodromy
-groups; first computation of Frobenius class distributions on E[n]; any statement that Theorem A
+groups; first identification of the quartic and quintic geometric monodromy groups G25 and G32, which
+are Katz–Tiep 2025 (J. Algebra 684, Theorem 7.2); first computation of Frobenius class distributions on E[n]; any statement that Theorem A
 has no precedent in the finite-monodromy literature (state the lineage and the gap instead).
+
+## §6 Addendum, 2026-12-04 — the Katz–Tiep paper, missed on 2026-12-03
+
+Josh pointed out the reference. **N. M. Katz, P. H. Tiep, *Multiplicative character sums and Kloosterman
+sheaves*, J. Algebra 684 (2025) 738–772, doi:10.1016/j.jalgebra.2025.07.019.** The published PDF was read
+in full on 2026-12-04.
+
+**Why the 2026-12-03 search missed it.** Checks 1–21 queried arXiv metadata; check 18's zbMATH hit was the
+Katz–Tiep *book*, and the paper has no arXiv posting (it is on Katz's Princeton page). A journal-only
+article by authors whose book dominates the zbMATH record needs a journal-index query by title, not only
+arXiv and zbMATH. That is the failure, and it is recorded here rather than smoothed over.
+
+**What it proves, checked against the PDF.**
+- Theorem 5.2: the universal family $\mathcal{F}_{\chi,e}$ has finite geometric monodromy exactly for
+  (4,3), (6,3), (6,4), (6,5), (10,3) with $p \nmid m$ — the same five pairs.
+- Theorem 7.2: (6,5) → ST32 = C₃ × Sp₄(3); (6,4) → (E₃⋊Q₈)·3, order 648; (4,3) and (10,3) at $p = 3$ →
+  ST8 and ST16; (6,3), and (10,3) for $p > 5$, only partial (Q₈ normal; for (10,3) the alternative is a
+  group of order at most 240).
+
+**Revised verdicts.** Five-pair list: `EXISTS-FULL` (Coxeter 1957; Katz–Tiep Thm 5.2 for finiteness).
+Quartic and quintic geometric monodromy groups G25, G32: `EXISTS-FULL` (Katz–Tiep Thm 7.2). Cubic groups
+at $p > 3$: `NONE-FOUND` — this is what Theorem E supplies. The paper now states this in §1.1, §5
+(Remark 5.10), §9 and §10, and claims no priority for G25 or G32.

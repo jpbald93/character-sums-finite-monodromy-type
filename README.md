@@ -3,33 +3,38 @@
 Lean 4 / Mathlib development, computational checks and verification record accompanying the paper
 `paperc.pdf` (LaTeX source `paperc.tex`, markdown source `PAPER.md`).
 
+**v1.1.0 (2026-12-04).** Updates the priority attribution for the geometric monodromy groups to
+Katz–Tiep (2025), whose Theorem 7.2 already determines the quartic and quintic cases, and corrects the
+declaration count in §8.2. No Lean file, statement, proof, computation or table changed; see
+`CHANGE_LOG.md` items 18–22.
+
 The paper studies the character sum S(f) = Σ_x χ(f(x)) for a multiplicative character χ of order m and a
 monic squarefree f of degree d, m ∤ d: every Frobenius eigenvalue is the Jacobi sum J(χ, χ) times a root of
 unity whenever ‖k/m‖ < 1/d for all k coprime to m, for every q ≡ 1 (mod m); the condition admits exactly
-five pairs (m, d), Coxeter's list; and, for those pairs and p > d, the geometric monodromy group is
-identified (G8, G4, G25, G32, G16). The reductions modulo 1 − ζ₃ and 1 − ζ₅ turn |S(f)|²/q into
+five pairs (m, d), Coxeter's list; and for those pairs the geometric monodromy group is known for every
+prime p ∤ m — Katz and Tiep (2025) determine the quartic and quintic cases (G25, G32) and, at p = 3,
+(4,3) and (10,3), and the paper settles the three cubic cases for p > 3 (G8, G4 or G5, G16). The
+reductions modulo 1 − ζ₃ and 1 − ζ₅ turn |S(f)|²/q into
 arithmetic invariants of y² = f(x) — 3-isogenies for cubics, 3-division points for quartics, a degree-4
 character of Sp₄(F₃) for quintics — and the order-10 case is settled by a Weil-pairing invariant.
 
 What is formalised in Lean is the arithmetic skeleton: the five-pair classification of condition (C) in
 full (`condC_iff`), Mathlib's Jacobi-sum identities restated at the paper's level as explicit instance
 claims, the Eisenstein-norm value sets, and the six counting identities behind the value sets and second
-moments. The tree is 297 lines in 4 modules: 4 definitions (`condC`, `charSum`, `goodPairs`, `enorm`),
-15 public theorems and lemmas, and six private helper lemmas. There is no `sorry`, `admit` or
+moments. The tree is 297 lines in 4 modules: 4 definitions (`condC`, `charSum`, `goodPairs`, `enorm`)
+and 24 lemmas and theorems — 28 top-level declarations, none private; the fifteen the paper quotes are
+the ones `gate.sh` axiom-checks. There is no `sorry`, `admit` or
 `native_decide` under `PaperCS/`, and all fifteen axiom-checked declarations depend only on
 `[propext, Classical.choice, Quot.sound]`. **No numbered theorem of the paper is formalised in full**:
 `STATEMENT_SHEET.md` records 1 full, 9 narrower and 16 none of the 26 numbered statements, and §8.4 of the
-paper states what the verification does not support. (The paper's §8.2 counts "15 declarations (3
-definitions and 12 theorems)"; the tree has 19 top-level declarations — 4 definitions and 15
-theorems/lemmas, the 15 that `gate.sh` axiom-checks — plus six private lemmas. The count is the only
-difference; no statement changes.) The cohomology, the L-functions and the monodromy
+paper states what the verification does not support. The cohomology, the L-functions and the monodromy
 groups have no Lean counterpart.
 
 ## Layout
 
 | path | what it is |
 |---|---|
-| `PaperCS/` | the development: four modules (`Defs`, `Jacobi`, `List`, `Norms`), 293 lines, 4 definitions and 15 theorems |
+| `PaperCS/` | the development: four modules (`Defs`, `Jacobi`, `List`, `Norms`), 293 lines, 4 definitions and 24 lemmas and theorems |
 | `PaperCS.lean` | the default build target (4 lines) |
 | `checks/Axioms.lean` | the axiom print for all 15 declarations |
 | `gate.sh` | builds, prints the axioms, requires the three standard ones, and rejects `sorry`/`admit`/`native_decide` |

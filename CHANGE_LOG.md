@@ -59,3 +59,27 @@
 17. **§8.3 corrected.** The layer-10 paragraph said "there are no other local definitions"; `enorm` is
     one, and it is the Eisenstein norm of §4.1, so its bridge is definitional. The sentence now names it.
     PDF rebuilt (23 pp, sha `aca2e9e9…`); format checker 0 failures, 1 accepted title warning.
+
+## Katz–Tiep 2025: priority correction (2026-12-04, Josh: "Can you update paper C")
+
+18. **Missed reference added.** N. M. Katz, P. H. Tiep, *Multiplicative character sums and Kloosterman
+    sheaves*, J. Algebra 684 (2025) 738–772. The scout had recorded only their book, not this paper; the
+    published PDF was read in full (36 pp) and its theorems are cited by number. `SCOUT.md` §6 records the
+    miss and why it happened.
+19. **Theorem E rescoped.** Their Theorem 7.2 already determines the geometric monodromy group for (6,4)
+    (order 648, G25 here) and (6,5) (ST32 = G32 here), and at p = 3 gives ST8 for (4,3) and ST16 for
+    (10,3). The paper now says so in §1.1, in the new Remark 5.10, in §9 and in §10, and claims only the
+    three cubic cases at p > 3. With their theorem this determines the group in all five cases for every
+    p ∤ m; §10's list of "open" p = 3 / p = 5 cases was corrected accordingly.
+20. **Abstract and §9.** The abstract's "we identify the geometric monodromy group: G8, G4, G25, G32,
+    G16" became the completion statement; §9's novelty bullet no longer claims the characteristic-p
+    identification without qualification, and a Katz–Tiep paragraph was added.
+21. No computation, count, table or Lean declaration changed. PDF rebuilt (see Gate 8 of `VERIFICATION.md`
+    for the new hash and page count); deposit rebuilt.
+22. **Declaration count corrected in §8.2.** The sentence "15 declarations (3 definitions and 12
+    theorems)" understated the tree: `PaperCS/` has 4 definitions (`condC`, `charSum`, `goodPairs`,
+    `enorm`) and 24 lemmas and theorems (28 top-level declarations, no private ones). Fifteen of the
+    theorems are the ones `checks/Axioms.lean` axiom-checks and the paper quotes; the text now says so.
+    This is the discrepancy the repository README flagged at v1.0.0; no Lean file, statement or proof
+    changed. PDF rebuilt (24 pp); the repository's `README.md`, `PIN.md` and `REPORT_COMPLETION.md`
+    carry the same corrected count.

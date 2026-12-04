@@ -64,7 +64,7 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 \thanks{\copyright~2026 Josh Bald. Licensed under CC BY 4.0
 (\url{https://creativecommons.org/licenses/by/4.0/}). The accompanying Lean code is licensed under
 the Apache License 2.0.}}
-\date{3 December 2026}
+\date{4 December 2026}
 \emergencystretch=3em
 \begin{document}
 \sloppy
